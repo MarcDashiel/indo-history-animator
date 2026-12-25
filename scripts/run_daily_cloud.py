@@ -1,0 +1,220 @@
+"""
+Headless Daily Cloud Runner for GitHub Actions (ubuntu-latest).
+- Uses official `google-genai` SDK (`GEMINI_API_KEY`, model `gemini-helium` with fallback to `gemini-3.5-flash-lite`)
+- Tracks all processed slugs in `data/state.json` so there are NEVER duplicate videos
+- Auto-researches new unique Indonesian history fun-fact topics whenever queue < 4
+- Produces 4 unique 1080x1920 @ 30fps Shorts per day
+- Schedules all 4 Shorts for tomorrow on YouTube via `privacyStatus="private"` + `publishAt`
+  at exact GMT+8 slots: 09:00, 13:00, 17:00, and 21:00 (+08:00)
+"""
+
+import argparse
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AGENTS_DIR = os.path.join(ROOT, "agents")
+sys.path.insert(0, AGENTS_DIR)
+
+STATE_PATH = os.path.join(ROOT, "data", "state.json")
+TOPICS_PATH = os.path.join(ROOT, "topics.json")
+YT_TOKEN_PATH = os.path.join(ROOT, "secrets", "youtube_token.json")
+SLOTS_GMT8 = ["09:00", "13:00", "17:00", "21:00"]
+
+STAGES = ["dual_graves", "gunung_wilis", "archive_hall"]
+ACTORS = ["tan_malaka", "officer", "historian", "sukarno"]
+CAMERAS = ["zoom_in_fast", "pan_left_closeup", "push_in_hero", "pan_right_tension", "pull_back_slow", "zoom_in_center"]
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+
+def genai_text(prompt, models=("gemini-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")):
+    from google import genai
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    last_err = None
+    for m in models:
+        try:
+            print(f"[cloud] Calling {m} via google-genai SDK...", flush=True)
+            resp = client.interactions.create(model=m, input=prompt)
+            if resp.output_text:
+                return resp.output_text
+        except Exception as e:
+            last_err = e
+            print(f"[cloud] {m} skipped ({e})", flush=True)
+    raise RuntimeError(f"All Gemini text models failed: {last_err}")
+
+
+def auto_refill_topics(topics_data, processed_slugs, needed):
+    existing = set(processed_slugs) | {q["slug"] for q in topics_data.get("queue", [])}
+    prompt = (
+        f"Berikan {needed + 4} ide topik FUN FACT sejarah Indonesia yang UNIK, JARANG DIKETAHUI, "
+        f"dan bukan materi buku teks standar (hindari Proklamasi 1945 / Rengasdengklok umum). "
+        f"JANGAN PERNAH mengulang slug berikut: {sorted(existing)}\n"
+        f'Keluarkan HANYA JSON array valid tanpa markdown: [{{"slug": "snake_case_unik", "topic": "kalimat topik spesifik"}}]'
+    )
+    raw = genai_text(prompt)
+    m = re.search(r"\[.*\]", raw, re.S)
+    if not m:
+        return
+    added = 0
+    for it in json.loads(m.group(0)):
+        slug = re.sub(r"[^a-z0-9_]", "_", str(it.get("slug", "")).lower()).strip("_")
+        topic = str(it.get("topic", "")).strip()
+        if slug and topic and slug not in existing:
+            topics_data["queue"].append({"slug": slug, "topic": topic})
+            existing.add(slug)
+            added += 1
+    if added:
+        save_json(TOPICS_PATH, topics_data)
+        print(f"[cloud] Auto-researched {added} brand-new unique topics.", flush=True)
+
+
+def write_storyboard_cloud(topic, out_path):
+    prompt = f"""Kamu penulis naskah TikTok/Shorts sejarah Indonesia gaya fun-fact (bukan horor, bukan kaku).
+Topik: {topic}
+Tulis naskah 7-8 beat (total ~55-70 detik dibaca), bahasa Indonesia santai seperti ngobrol:
+- Beat 0 = hook clickbait yang jujur (curiosity gap).
+- Beat terakhir = teaser fakta berikutnya + ajakan kepoin profil.
+- Setiap beat 2 kalimat pendek (segments), kata sehari-hari (nggak, banget, ternyata).
+Keluarkan HANYA JSON valid tanpa markdown:
+{{"id": "slug", "title": "...", "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
+ "beats": [{{"id": 0, "stage": "dual_graves|gunung_wilis|archive_hall", "subheadline": "HURUF BESAR <=34 char",
+ "headline": "HURUF BESAR <=20 char", "headline_color": "gold|white|red", "sfx": "pop_ding|whoosh_pop",
+ "camera": "zoom_in_fast|pan_left_closeup|push_in_hero|pan_right_tension|pull_back_slow|zoom_in_center",
+ "characters": [{{"actor": "tan_malaka|officer|historian|sukarno", "pos": "left|center|right", "scale": 0.8, "enter": "bottom|left|right|none"}}],
+ "highlights": ["kata kunci"], "segments": [{{"text": "...", "emotion": "excited|punch|fast_story|serious", "pause_after": 0.1}}]}}]}}"""
+    raw = genai_text(prompt)
+    m = re.search(r"\{.*\}", raw, re.S)
+    if not m:
+        raise RuntimeError("No JSON storyboard returned")
+    sb = json.loads(m.group(0))
+    for i, b in enumerate(sb["beats"]):
+        b["id"] = i
+        if b.get("stage") not in STAGES:
+            b["stage"] = "archive_hall"
+        if b.get("camera") not in CAMERAS:
+            b["camera"] = "zoom_in_fast"
+        b["characters"] = [c for c in b.get("characters", []) if c.get("actor") in ACTORS]
+        b.setdefault("sfx", "whoosh_pop")
+        b.setdefault("highlights", [])
+    sb.setdefault("top_header", "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA")
+    save_json(out_path, sb)
+    return sb
+
+
+def upload_youtube_scheduled(video_path, title, publish_at):
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    if not os.path.exists(YT_TOKEN_PATH):
+        raise RuntimeError(f"Missing {YT_TOKEN_PATH} — check YT_TOKEN_JSON GitHub Secret.")
+    creds = Credentials.from_authorized_user_file(YT_TOKEN_PATH, ["https://www.googleapis.com/auth/youtube.upload"])
+    yt = build("youtube", "v3", credentials=creds)
+    body = {
+        "snippet": {
+            "title": title[:100],
+            "description": "Fakta unik sejarah Indonesia yang jarang diajarin di sekolah! #sejarahindonesia #funfactsejarah #faktaunik #shorts",
+            "tags": ["sejarahindonesia", "funfactsejarah", "sejarahunik", "faktaunik", "shorts"],
+            "categoryId": "27",
+        },
+        "status": {
+            "privacyStatus": "private",
+            "publishAt": publish_at,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+    media = MediaFileUpload(video_path, chunksize=-1, resumable=True, mimetype="video/mp4")
+    resp = yt.videos().insert(part="snippet,status", body=body, media_body=media).execute()
+    vid_id = resp.get("id")
+    print(f"[cloud] YouTube scheduled for {publish_at}: https://youtube.com/shorts/{vid_id}", flush=True)
+    return vid_id
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--count", type=int, default=4)
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    count = max(1, min(args.count, len(SLOTS_GMT8)))
+
+    state = load_json(STATE_PATH, {"processed_slugs": [], "uploaded_history": []})
+    topics = load_json(TOPICS_PATH, {"queue": [], "done": []})
+    done_set = set(state.get("processed_slugs", [])) | set(topics.get("done", []))
+
+    pending = [q for q in topics.get("queue", []) if q["slug"] not in done_set]
+    if len(pending) < count and not args.dry_run:
+        auto_refill_topics(topics, done_set, count - len(pending))
+        pending = [q for q in topics.get("queue", []) if q["slug"] not in done_set]
+    pending = pending[:count]
+
+    now_gmt8 = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    tomorrow = (now_gmt8.date() + datetime.timedelta(days=1)).isoformat()
+    out_day = os.path.join(ROOT, "output", "cloud", now_gmt8.date().isoformat())
+    os.makedirs(out_day, exist_ok=True)
+
+    print(f"[cloud] Planning {len(pending)} unique Shorts for {tomorrow} (GMT+8)", flush=True)
+    for idx, item in enumerate(pending):
+        slug = item["slug"]
+        publish_at = f"{tomorrow}T{SLOTS_GMT8[idx]}:00+08:00"
+        print(f"[cloud] ({idx + 1}/{len(pending)}) {slug} -> {publish_at}", flush=True)
+        if args.dry_run:
+            continue
+
+        work = os.path.join(ROOT, "output", "work", slug)
+        os.makedirs(work, exist_ok=True)
+        sb_path = os.path.join(work, "storyboard.json")
+        sb = write_storyboard_cloud(item["topic"], sb_path)
+
+        # Voiceover + Exact Caption Sync
+        try:
+            import audio_engine_v7 as v7
+            v7.prepare(sb_path, work)
+            synced_path = os.path.join(work, "synced_v7.json")
+            try:
+                import align_captions_v7
+                exact_path = os.path.join(work, "synced_v7_exact.json")
+                align_captions_v7.align_storyboard(synced_path, os.path.join(work, "audio", "vo_full.wav"), exact_path)
+                synced_path = exact_path
+            except Exception as ae:
+                print(f"[cloud] Exact align skipped ({ae})", flush=True)
+        except Exception as te:
+            print(f"[cloud] Gemini TTS fallback to Edge-TTS ({te})", flush=True)
+            import audio_engine_v6 as v6
+            synced_path, _ = v6.prepare_all_audio(sb_path, work, voice_override="id-ID-GadisNeural")
+
+        audio_path = os.path.join(work, "audio", "master_audio.m4a")
+        final_mp4 = os.path.join(out_day, f"{idx + 1:02d}_{slug}.mp4")
+        subprocess.run(
+            [sys.executable, "-u", os.path.join(AGENTS_DIR, "motion_engine_v3.py"),
+             "--synced", synced_path, "--audio", audio_path, "--out", final_mp4],
+            check=True,
+        )
+
+        vid_id = upload_youtube_scheduled(final_mp4, sb.get("title", slug), publish_at)
+        state["processed_slugs"].append(slug)
+        state["uploaded_history"].append({"slug": slug, "youtube_id": vid_id, "publish_at": publish_at})
+        state["last_run_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if slug not in topics["done"]:
+            topics["done"].append(slug)
+        save_json(STATE_PATH, state)
+        save_json(TOPICS_PATH, topics)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,44 @@
+{
+  "channel_name": "Fun Fact Sejarah Indonesia",
+  "style": "ref2_25d_paper_cutout_funfact",
+  "tone": "upbeat_curious_funfact_NOT_horror",
+  "language": "id-ID",
+  "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "renderer": "agents/motion_engine_v3.py",
+    "target_duration_sec": [55, 75],
+    "beat_count": [7, 9],
+    "hook_style": "honest_clickbait_curiosity_gap",
+    "cta_style": "teaser_next_episode_check_profile"
+  },
+  "audio": {
+    "tts_engine": "agents/audio_engine_v7.py",
+    "tts_strategy": "1_request_per_video_with_fallback",
+    "models": ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"],
+    "voice_name": "Puck",
+    "fallback_engine": "edge-tts (id-ID-GadisNeural)",
+    "bgm_style": "F-Major 125 BPM marimba + pizzicato bass + light shaker (playful, curious, NOT horror)",
+    "bgm_volume": 0.14,
+    "sfx": ["pop_ding", "whoosh_pop"],
+    "auto_ducking": true
+  },
+  "captions": {
+    "aligner": "agents/align_captions_v7.py (gemini-transcribe-1 word_info start_offset/end_offset)",
+    "words_per_chunk": [3, 4],
+    "style": "dark rounded pill, thick black stroke, gold keyword & year highlights, pop-in animation"
+  },
+  "content_rules": {
+    "focus": "obscure untold Indonesian history fun facts (avoid generic textbook Proklamasi 1945 / Rengasdengklok)",
+    "content_safety": "strict_safe_historical_only (filter sensitive content from catatan.nusantara)",
+    "fact_verification": "mandatory web/Wikipedia grounding before scripting"
+  },
+  "upload_targets": {
+    "youtube_shorts": true,
+    "tiktok": true,
+    "instagram": false,
+    "isolated_from": "yt-shorts-multiagent"
+  }
+}

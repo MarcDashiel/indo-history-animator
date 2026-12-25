@@ -1,0 +1,213 @@
+{
+  "id": "tan_malaka_v5_clickbait",
+  "title": "99% Orang Salah Kira! Misteri Makam Kosong Tan Malaka",
+  "top_header": "EPISODE 01  •  SEJARAH TERLARANG NUSANTARA",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "beats": [
+    {
+      "id": 0,
+      "stage": "dual_graves",
+      "subheadline": "99% ORANG INDONESIA SALAH KIRA!",
+      "headline": "MAKAM PALSU?!",
+      "headline_color": "red",
+      "sfx": "boom_flash",
+      "camera": "shake_closeup",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["puluhan tahun", "ketipu", "Pahlawan Nasional"],
+      "segments": [
+        {"text": "Selama puluhan tahun...", "emotion": "suspense", "pause_after": 0.25},
+        {"text": "banyak orang Indonesia ketipu soal makam Pahlawan Nasional ini!", "emotion": "shock", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 1,
+      "stage": "dual_graves",
+      "subheadline": "JAWA TIMUR VS SUMATERA BARAT",
+      "headline": "SATU MAKAM KOSONG!",
+      "headline_color": "gold",
+      "sfx": "boom",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.86, "enter": "none", "silhouette": true}
+      ],
+      "highlights": ["dua makam", "nggak ada jasadnya", "Kok bisa?!"],
+      "segments": [
+        {"text": "Ada dua makam atas nama Tan Malaka di Jawa dan Sumatera...", "emotion": "story", "pause_after": 0.25},
+        {"text": "tapi salah satunya, ternyata nggak ada jasadnya! Kok bisa?!", "emotion": "punch", "pause_after": 0.25}
+      ]
+    },
+    {
+      "id": 2,
+      "stage": "archive_hall",
+      "subheadline": "SANG BAPAK REPUBLIK • 1945",
+      "headline": "MERDEKA 100%",
+      "headline_color": "white",
+      "sfx": "soft_whoosh",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.84, "enter": "left"}
+      ],
+      "highlights": ["Tahan dulu", "garis keras", "Merdeka seratus persen"],
+      "segments": [
+        {"text": "Tahan dulu, kita tarik mundur.", "emotion": "suspense", "pause_after": 0.22},
+        {"text": "Dulu, Tan Malaka ini pejuang garis keras yang ngotot menuntut Merdeka seratus persen!", "emotion": "punch", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 3,
+      "stage": "archive_hall",
+      "subheadline": "MENOLAK KOMPROMI BELANDA",
+      "headline": "DIANGGAP MUSUH",
+      "headline_color": "red",
+      "sfx": "soft_boom",
+      "camera": "pan_right_tension",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "left", "scale": 0.76, "enter": "none"},
+        {"actor": "officer", "pos": "right", "scale": 0.78, "enter": "right", "silhouette": true}
+      ],
+      "highlights": ["nolak keras", "Linggarjati", "ancaman berbahaya"],
+      "segments": [
+        {"text": "Beliau nolak keras Perjanjian Linggarjati dan Renville...", "emotion": "story", "pause_after": 0.20},
+        {"text": "sampai akhirnya dicap sebagai ancaman berbahaya di tengah revolusi!", "emotion": "shock", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 4,
+      "stage": "gunung_wilis",
+      "subheadline": "AGRESI MILITER BELANDA II",
+      "headline": "DITANGKAP SENDIRI",
+      "headline_color": "red",
+      "sfx": "soft_boom",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "officer", "pos": "left", "scale": 0.82, "enter": "left"},
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.76, "enter": "right"}
+      ],
+      "highlights": ["Bukan Belanda", "tentara kita sendiri", "Brigade Sikatan"],
+      "segments": [
+        {"text": "Bukan ditangkap Belanda...", "emotion": "suspense", "pause_after": 0.28},
+        {"text": "di Jawa Timur, Tan Malaka justru ditangkap tentara kita sendiri dari Brigade Sikatan!", "emotion": "shock", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 5,
+      "stage": "gunung_wilis",
+      "subheadline": "21 FEBRUARI 1949 • KEDIRI",
+      "headline": "EKSEKUSI RAHASIA",
+      "headline_color": "red",
+      "sfx": "boom_flash",
+      "camera": "shake_closeup",
+      "characters": [
+        {"actor": "officer", "pos": "center", "scale": 0.88, "enter": "bottom"}
+      ],
+      "highlights": ["21 Februari 1949", "Selopanggung", "ditembak mati", "tanpa pengadilan"],
+      "segments": [
+        {"text": " Tanggal 21 Februari 1949, di kaki Gunung Wilis, Selopanggung Kediri...", "emotion": "suspense", "pause_after": 0.28},
+        {"text": "beliau ditembak mati tanpa pengadilan sama sekali.", "emotion": "tragic", "pause_after": 0.30}
+      ]
+    },
+    {
+      "id": 6,
+      "stage": "gunung_wilis",
+      "subheadline": "KUBURAN TANPA NAMA",
+      "headline": "60 TAHUN LENYAP",
+      "headline_color": "white",
+      "sfx": "soft_whoosh",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.74, "enter": "none", "silhouette": true}
+      ],
+      "highlights": ["diam-diam", "enam puluh tahun", "misteri gelap"],
+      "segments": [
+        {"text": "Jasadnya dikubur diam-diam di tengah hutan.", "emotion": "suspense", "pause_after": 0.24},
+        {"text": "Enam puluh tahun lamanya, lokasi makam itu jadi misteri gelap!", "emotion": "punch", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 7,
+      "stage": "archive_hall",
+      "subheadline": "KEPUTUSAN SUKARNO • 1963",
+      "headline": "PAHLAWAN TANPA MAKAM",
+      "headline_color": "gold",
+      "sfx": "soft_whoosh",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "sukarno", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["Ironis banget", "Presiden Sukarno", "1963", "nggak ada yang tahu"],
+      "segments": [
+        {"text": "Ironis banget...", "emotion": "suspense", "pause_after": 0.24},
+        {"text": "waktu Presiden Sukarno mengangkatnya jadi Pahlawan Nasional tahun 1963, nggak ada satu pun yang tahu kuburannya di mana!", "emotion": "punch", "pause_after": 0.24}
+      ]
+    },
+    {
+      "id": 8,
+      "stage": "archive_hall",
+      "subheadline": "INVESTIGASI PULUHAN TAHUN",
+      "headline": "HARRY A. POEZE",
+      "headline_color": "white",
+      "sfx": "soft_whoosh",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "historian", "pos": "center", "scale": 0.84, "enter": "right"}
+      ],
+      "highlights": ["Harry Poeze", "membongkar", "arsip militer"],
+      "segments": [
+        {"text": "Sampai akhirnya, sejarawan Belanda Harry Poeze...", "emotion": "story", "pause_after": 0.18},
+        {"text": "nekat membongkar arsip militer dan kesaksian warga lokal selama puluhan tahun.", "emotion": "punch", "pause_after": 0.22}
+      ]
+    },
+    {
+      "id": 9,
+      "stage": "archive_hall",
+      "subheadline": "FAKTA FORENSIK • 2009",
+      "headline": "TANGAN TERIKAT!",
+      "headline_color": "red",
+      "sfx": "boom_flash",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "historian", "pos": "left", "scale": 0.86, "enter": "none"}
+      ],
+      "highlights": ["2009", "dibongkar", "tangan terikat"],
+      "segments": [
+        {"text": "Tahun 2009, makam di Kediri itu dibongkar buat uji forensik...", "emotion": "suspense", "pause_after": 0.26},
+        {"text": "dan ditemukan kerangka pria dengan posisi tangan masih terikat di belakang!", "emotion": "shock", "pause_after": 0.26}
+      ]
+    },
+    {
+      "id": 10,
+      "stage": "dual_graves",
+      "subheadline": "PANDAM GADANG • 2017",
+      "headline": "CUMA TANAH SIMBOLIS",
+      "headline_color": "red",
+      "sfx": "soft_whoosh",
+      "camera": "pan_right_tension",
+      "characters": [],
+      "highlights": ["Sumatera Barat", "2017", "segenggam tanah"],
+      "segments": [
+        {"text": "Terus makam yang di Sumatera Barat?", "emotion": "shock", "pause_after": 0.24},
+        {"text": "Tahun 2017, keluarga cuma membawa pulang segenggam tanah dari Kediri sebagai makam simbolis!", "emotion": "punch", "pause_after": 0.24}
+      ]
+    },
+    {
+      "id": 11,
+      "stage": "dual_graves",
+      "subheadline": "MASIH BANYAK SEJARAH TERSEMBUNYI",
+      "headline": "CEK PROFIL SEKARANG!",
+      "headline_color": "gold",
+      "sfx": "soft_boom",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.82, "enter": "bottom"}
+      ],
+      "highlights": ["rahasia kelam", "buku sekolah", "Cek profil ini", "ngulik"],
+      "segments": [
+        {"text": "Jasad aslinya tetap di Kediri.", "emotion": "tragic", "pause_after": 0.22},
+        {"text": "Dan ini baru satu dari banyak rahasia sejarah kita yang jarang dibuka di buku sekolah.", "emotion": "story", "pause_after": 0.22},
+        {"text": "Cek video lain di profil ini kalau kamu berani ngulik fakta sejarah Indonesia yang sebenarnya!", "emotion": "shock", "pause_after": 0.30}
+      ]
+    }
+  ]
+}

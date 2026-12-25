@@ -1,0 +1,29 @@
+# Secrets & local credentials (NEVER commit!)
+secrets/
+config.json
+.env
+*.key
+
+# Large media & build artifacts
+output/
+output_v*/
+references/
+data/01_raw/
+data/02_clips/
+data/03_processed/
+*.mp4
+*.wav
+*.mp3
+*.m4a
+*.srt
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Keep state tracking & bundled assets
+!data/state.json
+!topics.json
+!assets/

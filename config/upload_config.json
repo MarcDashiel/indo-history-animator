@@ -1,0 +1,20 @@
+{
+  "account_profile": "indo_history_funfact",
+  "note": "Completely separate from yt-shorts-multiagent! Place your NEW Google Cloud OAuth client_secrets.json in secrets/youtube_client_secrets.json",
+  "youtube": {
+    "enabled": true,
+    "client_secrets_file": "secrets/youtube_client_secrets.json",
+    "token_file": "secrets/youtube_token_indo_history.json",
+    "default_privacy": "public",
+    "category_id": "27",
+    "default_tags": ["sejarahindonesia", "funfactsejarah", "sejarahunik", "tanmalaka", "faktaunik", "shorts"]
+  },
+  "tiktok": {
+    "enabled": true,
+    "credentials_file": "secrets/tiktok_credentials_indo_history.json",
+    "mode": "inbox",
+    "redirect_uri": "http://127.0.0.1:8765/callback",
+    "default_privacy": "SELF_ONLY",
+    "default_hashtags": ["#sejarahindonesia", "#funfactsejarah", "#faktaunik", "#sejarahunik", "#fyp", "#edukasi"]
+  }
+}

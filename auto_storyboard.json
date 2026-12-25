@@ -1,0 +1,46 @@
+{
+  "id": "hatta_kapal_buku",
+  "title": "Bung Hatta Punya Ribuan Buku yang Diangkut Kapal Kargo dari Belanda",
+  "source_category": "Untold Indonesian History (Auto-Researched)",
+  "style": "ref2_25d_diorama",
+  "voice": "id-ID-ArdiNeural",
+  "wiki_reference": "curated_verified_fact",
+  "scenes": [
+    {
+      "id": 0,
+      "subheadline": "OBSESI SANG WAKIL PRESIDEN",
+      "headline": "RIBUAN BUKU",
+      "headline_red": false,
+      "year": "1932",
+      "duration_sec": 4.5,
+      "camera_motion": "push_in",
+      "prop_type": "books",
+      "figures": 1,
+      "narration": "Bung Hatta pernah menolak menikah sebelum Indonesia merdeka—tapi ada satu hal yang selalu ia bawa ke mana-mana: ribuan buku."
+    },
+    {
+      "id": 1,
+      "subheadline": "BELANDA KE INDONESIA",
+      "headline": "KAPAL KARGO",
+      "headline_red": true,
+      "year": "16 PETI",
+      "duration_sec": 5.0,
+      "camera_motion": "pan_right",
+      "prop_type": "ship",
+      "figures": 2,
+      "narration": "Saat pulang dari Belanda, koleksinya sampai harus diangkut kapal kargo dalam 16 peti besar—dan sebagian besar didapat dari hibah dan hadiah, bukan beli!"
+    },
+    {
+      "id": 2,
+      "subheadline": "PENGASINGAN BOVEN DIGOEL",
+      "headline": "TETAP DIBAWA",
+      "headline_red": false,
+      "year": "1935",
+      "duration_sec": 4.5,
+      "camera_motion": "pan_left",
+      "prop_type": "books",
+      "figures": 3,
+      "narration": "Bahkan saat dibuang ke Boven Digoel dan Banda Neira, peti-peti bukunya ikut berlayar menemani perjuangannya."
+    }
+  ]
+}

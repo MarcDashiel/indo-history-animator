@@ -1,0 +1,178 @@
+{
+  "id": "tan_malaka_v3_surutsejenak",
+  "title": "Misteri 2 Makam Tan Malaka: Kenapa Jasad Aslinya di Kediri?",
+  "top_header": "ARSIP SEJARAH INDONESIA  •  INVESTIGASI KHUSUS",
+  "voice": "id-ID-ArdiNeural",
+  "voice_rate": "+18%",
+  "voice_pitch": "-4Hz",
+  "beats": [
+    {
+      "id": 0,
+      "stage": "dual_graves",
+      "subheadline": "FAKTA SEJARAH TERSEMBUNYI",
+      "headline": "DUA MAKAM",
+      "headline_color": "red",
+      "sfx": "boom",
+      "camera": "zoom_in_center",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.78, "enter": "bottom"}
+      ],
+      "highlights": ["dua makam", "Jawa Timur", "Sumatera Barat"],
+      "narration": "Pahlawan Nasional Tan Malaka punya dua makam di Indonesia: satu di Jawa Timur, satu di Sumatera Barat."
+    },
+    {
+      "id": 1,
+      "stage": "dual_graves",
+      "subheadline": "BUKAN DI KAMPUNG HALAMAN",
+      "headline": "MANA YANG ASLI?",
+      "headline_color": "white",
+      "sfx": "whoosh",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.86, "enter": "none", "silhouette": true}
+      ],
+      "highlights": ["mengejutkannya", "jasad aslinya", "bukan"],
+      "narration": "Tapi mengejutkannya, makam yang berisi jasad aslinya justru bukan yang ada di tanah kelahirannya!"
+    },
+    {
+      "id": 2,
+      "stage": "archive_hall",
+      "subheadline": "BAPAK REPUBLIK • 1945",
+      "headline": "MERDEKA 100%",
+      "headline_color": "white",
+      "sfx": "whoosh",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.84, "enter": "left"}
+      ],
+      "highlights": ["garis keras", "Merdeka seratus persen"],
+      "narration": "Semasa hidupnya, Tan Malaka dikenal sebagai pejuang garis keras yang menuntut Merdeka seratus persen tanpa kompromi."
+    },
+    {
+      "id": 3,
+      "stage": "archive_hall",
+      "subheadline": "MENOLAK LINGGARJATI & RENVILLE",
+      "headline": "ANCAMAN POLITIK",
+      "headline_color": "red",
+      "sfx": "boom",
+      "camera": "pan_right_tension",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "left", "scale": 0.76, "enter": "none"},
+        {"actor": "officer", "pos": "right", "scale": 0.78, "enter": "right", "silhouette": true}
+      ],
+      "highlights": ["menolak keras", "ancaman politik"],
+      "narration": "Ia menolak keras perundingan Linggarjati dan Renville, hingga dianggap ancaman politik di tengah revolusi."
+    },
+    {
+      "id": 4,
+      "stage": "gunung_wilis",
+      "subheadline": "AGRESI MILITER BELANDA II",
+      "headline": "DITANGKAP TNI",
+      "headline_color": "red",
+      "sfx": "boom",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "officer", "pos": "left", "scale": 0.82, "enter": "left"},
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.76, "enter": "right"}
+      ],
+      "highlights": ["Jawa Timur", "ditangkap", "Brigade Sikatan"],
+      "narration": "Saat Agresi Militer Belanda Kedua pecah di Jawa Timur, Tan Malaka justru ditangkap pasukan Brigade Sikatan."
+    },
+    {
+      "id": 5,
+      "stage": "gunung_wilis",
+      "subheadline": "21 FEBRUARI 1949 • KEDIRI",
+      "headline": "EKSEKUSI MATI",
+      "headline_color": "red",
+      "sfx": "boom_flash",
+      "camera": "shake_closeup",
+      "characters": [
+        {"actor": "officer", "pos": "center", "scale": 0.88, "enter": "bottom"}
+      ],
+      "highlights": ["21 Februari 1949", "Selopanggung", "dieksekusi mati"],
+      "narration": "Tanggal 21 Februari 1949, di lereng Gunung Wilis, Desa Selopanggung Kediri, ia dieksekusi mati tanpa pengadilan."
+    },
+    {
+      "id": 6,
+      "stage": "gunung_wilis",
+      "subheadline": "DIKUBUR DIAM-DIAM",
+      "headline": "60 TAHUN HILANG",
+      "headline_color": "white",
+      "sfx": "whoosh",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.74, "enter": "none", "silhouette": true}
+      ],
+      "highlights": ["rahasia", "enam puluh tahun", "hilang"],
+      "narration": "Jasadnya dikubur secara rahasia di tengah hutan. Selama enam puluh tahun, lokasi makamnya hilang ditelan sejarah."
+    },
+    {
+      "id": 7,
+      "stage": "archive_hall",
+      "subheadline": "KEPUTUSAN PRESIDEN • 1963",
+      "headline": "PAHLAWAN NASIONAL",
+      "headline_color": "gold",
+      "sfx": "whoosh",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "sukarno", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["1963", "Presiden Sukarno", "Pahlawan Nasional"],
+      "narration": "Ironisnya, tahun 1963 Presiden Sukarno mengangkatnya jadi Pahlawan Nasional, meski tak ada yang tahu di mana kuburannya."
+    },
+    {
+      "id": 8,
+      "stage": "archive_hall",
+      "subheadline": "RISET PULUHAN TAHUN",
+      "headline": "HARRY A. POEZE",
+      "headline_color": "white",
+      "sfx": "whoosh",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "historian", "pos": "center", "scale": 0.84, "enter": "right"}
+      ],
+      "highlights": ["terkuak", "Harry Poeze", "arsip militer"],
+      "narration": "Misteri ini baru terkuak berkat riset puluhan tahun sejarawan Belanda, Harry Poeze, yang menelusuri arsip militer."
+    },
+    {
+      "id": 9,
+      "stage": "archive_hall",
+      "subheadline": "UJI FORENSIK • 2009",
+      "headline": "TANGAN TERIKAT",
+      "headline_color": "red",
+      "sfx": "boom_flash",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "historian", "pos": "left", "scale": 0.86, "enter": "none"}
+      ],
+      "highlights": ["2009", "tes forensik", "tangan terikat"],
+      "narration": "Tahun 2009, makam di Selopanggung dibongkar untuk tes forensik, dan ditemukan kerangka pria dengan tangan terikat di belakang!"
+    },
+    {
+      "id": 10,
+      "stage": "dual_graves",
+      "subheadline": "PANDAM GADANG • 2017",
+      "headline": "HANYA TANAH",
+      "headline_color": "red",
+      "sfx": "whoosh",
+      "camera": "pan_right_tension",
+      "characters": [],
+      "highlights": ["2017", "segenggam tanah", "makam simbolis"],
+      "narration": "Tahun 2017, keluarga membawa pulang segenggam tanah makam itu ke Sumatera Barat sebagai makam simbolis."
+    },
+    {
+      "id": 11,
+      "stage": "dual_graves",
+      "subheadline": "SELOPANGGUNG, KEDIRI",
+      "headline": "JASAD YANG ASLI",
+      "headline_color": "gold",
+      "sfx": "boom",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.82, "enter": "bottom"}
+      ],
+      "highlights": ["jasad asli", "Bapak Republik", "Kediri, Jawa Timur"],
+      "narration": "Sementara jasad asli sang Bapak Republik, tetap beristirahat dengan tenang di lereng sunyi Kediri, Jawa Timur."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "queue": [
+    {"slug": "tan_malaka_dua_makam", "topic": "Tan Malaka punya dua makam (Kediri dan Pandam Gadang), yang asli di Jawa Timur", "storyboard": "storyboard_v6_funfact.json"},
+    {"slug": "hatta_buku", "topic": "Mohammad Hatta punya ribuan buku sepanjang hidupnya, dibawa dengan kapal dari Belanda ke Indonesia, sebagian besar hibah bukan beli"},
+    {"slug": "sjahrir_maria", "topic": "Sutan Sjahrir menikah dengan Maria Johanna Duchateau, perempuan Belanda, di era kolonial; apa yang terjadi"},
+    {"slug": "pulau_run", "topic": "Pulau Run di Maluku pernah ditukar dengan Manhattan lewat Perjanjian Breda 1667"},
+    {"slug": "kartini_bahasa_belanda", "topic": "Surat-surat R.A. Kartini sebenarnya ditulis dalam bahasa Belanda dan baru diterbitkan setelah ia wafat oleh J.H. Abendanon"},
+    {"slug": "soekarno_arsitek_bandung", "topic": "Sebelum jadi presiden, Soekarno adalah insinyur arsitek lulusan THS Bandung yang ikut merancang rumah-rumah di Bandung dan Masjid di Bengkulu"},
+    {"slug": "pesawat_seulawah_aceh", "topic": "Pesawat pertama Indonesia RI-001 Seulawah dibeli dari patungan emas dan perhiasan rakyat Aceh tahun 1948"},
+    {"slug": "kerajaan_sriwijaya_sungai_musi", "topic": "Harta karun emas Kerajaan Sriwijaya ditemukan para nelayan di dasar Sungai Musi Palembang setelah hilang ratusan tahun"},
+    {"slug": "ki_hajar_dewantara_buang_belanda", "topic": "Ki Hajar Dewantara diasingkan ke Belanda gara-gara tulisan satire 'Seandainya Aku Seorang Belanda' tahun 1913"},
+    {"slug": "bung_tomo_radio_pemberontakan", "topic": "Siaran radio Bung Tomo tahun 1945 di Surabaya ternyata dipancarkan dari pemancar darurat yang dipindah-pindah biar tak dibom Sekutu"},
+    {"slug": "agus_salim_9_bahasa", "topic": "Haji Agus Salim menguasai sekitar 9 bahasa asing secara otodidak dan sering bikin diplomat asing kagum di forum internasional"},
+    {"slug": "bendera_pusaka_kain_jepang", "topic": "Kain merah dan putih Bendera Pusaka yang dijahit Fatmawati ternyata berasal dari kain katun Jepang pemberian perwira Jepang Chairul Basri"},
+    {"slug": "jenderal_soedirman_guru_muhammadiyah", "topic": "Sebelum jadi Panglima Besar TNI, Jenderal Soedirman adalah guru sekolah Muhammadiyah di Cilacap yang sangat disukai murid-muridnya"},
+    {"slug": "kapal_jong_majapahit", "topic": "Kapal Jong raksasa milik Nusantara era Majapahit ukurannya jauh lebih besar daripada kapal karavel Eropa milik Portugis"},
+    {"slug": "mata_uang_ori_1946", "topic": "Uang pertama Indonesia (ORI) tahun 1946 dicetak secara rahasia dan bahkan sempat dipindahkan mesin cetaknya ke pedalaman Jawa agar tak disita Belanda"},
+    {"slug": "radio_rimba_raya_aceh", "topic": "Saat Yogyakarta jatuh tahun 1948, Radio Rimba Raya di hutan Aceh menyiarkan ke seluruh dunia bahwa Republik Indonesia masih ada"}
+  ],
+  "done": [
+    "tan_malaka_dua_makam",
+    "hatta_buku",
+    "sjahrir_maria",
+    "pulau_run"
+  ]
+}

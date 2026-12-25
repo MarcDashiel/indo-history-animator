@@ -1,0 +1,41 @@
+{
+  "title": "Harta Karun Kerajaan Sriwijaya yang Hilang di Dasar Sungai Musi",
+  "source_category": "Untold Indonesian History",
+  "style": "ref2_25d_diorama",
+  "voice": "id-ID-ArdiNeural",
+  "scenes": [
+    {
+      "id": 0,
+      "subheadline": "MISTERI SUNGAI MUSI",
+      "headline": "EMAS HILANG",
+      "headline_red": false,
+      "year": "ABAD KE-7",
+      "duration_sec": 4.0,
+      "camera_motion": "push_in",
+      "figures": 3,
+      "narration": "Selama ratusan tahun, emas Kerajaan Sriwijaya menghilang tanpa jejak... sampai para nelayan menyelam di dasar Sungai Musi."
+    },
+    {
+      "id": 1,
+      "subheadline": "PULAU EMAS",
+      "headline": "SUVARNADVIPA",
+      "headline_red": true,
+      "year": "683 M",
+      "duration_sec": 4.0,
+      "camera_motion": "pan_right",
+      "figures": 2,
+      "narration": "Kerajaan maritim terbesar Nusantara ini dulu begitu kaya, sampai disebut Suvarnadvipa atau Pulau Emas."
+    },
+    {
+      "id": 2,
+      "subheadline": "JEJAK YANG TERSISA",
+      "headline": "TERKUBUR LUMPUR",
+      "headline_red": false,
+      "year": "2021",
+      "duration_sec": 4.0,
+      "camera_motion": "pan_left",
+      "figures": 3,
+      "narration": "Arca emas, cincin kerajaan, hingga koin kuno ditemukan terkubur di lumpur sungai—membuktikan betapa megahnya sejarah yang jarang diceritakan."
+    }
+  ]
+}

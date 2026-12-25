@@ -1,0 +1,144 @@
+{
+  "id": "tan_malaka_v6_funfact",
+  "title": "Fakta Unik Sejarah: Kenapa Tan Malaka Punya 2 Makam Tapi Satunya Kosong?!",
+  "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
+  "beats": [
+    {
+      "id": 0,
+      "stage": "dual_graves",
+      "subheadline": "99% BELUM TAHU FAKTA UNIK INI!",
+      "headline": "1 PAHLAWAN, 2 MAKAM?!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["Fakta unik", "buku sekolah", "dua makam"],
+      "segments": [
+        {"text": "Fakta unik sejarah Indonesia yang nggak pernah diajarin di buku sekolah!", "emotion": "excited", "pause_after": 0.10},
+        {"text": "Pahlawan Nasional Tan Malaka ternyata punya dua makam!", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 1,
+      "stage": "dual_graves",
+      "subheadline": "JAWA TIMUR VS SUMATERA BARAT",
+      "headline": "SATUNYA KOSONG?!",
+      "headline_color": "white",
+      "sfx": "whoosh_pop",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.84, "enter": "none"}
+      ],
+      "highlights": ["Jawa Timur", "Sumatera Barat", "bukan", "Kok bisa?!"],
+      "segments": [
+        {"text": "Satu di Jawa Timur, satu di Sumatera Barat.", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "Tapi uniknya, jasad aslinya justru bukan di kampung halamannya! Kok bisa?!", "emotion": "excited", "pause_after": 0.12}
+      ]
+    },
+    {
+      "id": 2,
+      "stage": "archive_hall",
+      "subheadline": "JULUKAN BAPAK REPUBLIK • 1945",
+      "headline": "MERDEKA 100%!",
+      "headline_color": "gold",
+      "sfx": "whoosh_pop",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.84, "enter": "left"}
+      ],
+      "highlights": ["Merdeka seratus persen", "nolak kompromi"],
+      "segments": [
+        {"text": "Jadi gini ceritanya! Dulu Tan Malaka ini pejuang vokal dengan slogan Merdeka seratus persen,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "yang paling anti kompromi sama Belanda.", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 3,
+      "stage": "gunung_wilis",
+      "subheadline": "GEGER POLITIK REVOLUSI • 1949",
+      "headline": "NASIB TRAGIS 1949",
+      "headline_color": "red",
+      "sfx": "whoosh_pop",
+      "camera": "pan_right_tension",
+      "characters": [
+        {"actor": "officer", "pos": "left", "scale": 0.80, "enter": "left"},
+        {"actor": "tan_malaka", "pos": "right", "scale": 0.78, "enter": "right"}
+      ],
+      "highlights": ["21 Februari 1949", "Brigade Sikatan", "Kediri"],
+      "segments": [
+        {"text": "Gara-gara beda haluan politik di masa revolusi, tanggal 21 Februari 1949,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "beliau ditangkap dan dieksekusi pasukan Brigade Sikatan di Selopanggung, Kediri.", "emotion": "serious", "pause_after": 0.12}
+      ]
+    },
+    {
+      "id": 4,
+      "stage": "archive_hall",
+      "subheadline": "KEPUTUSAN SUKARNO • 1963",
+      "headline": "60 TAHUN MISTERI!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "sukarno", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["1963", "Presiden Sukarno", "enam puluh tahun"],
+      "segments": [
+        {"text": "Uniknya lagi, waktu Presiden Sukarno mengangkatnya jadi Pahlawan Nasional tahun 1963,", "emotion": "excited", "pause_after": 0.08},
+        {"text": "lokasi makamnya itu masih hilang selama hampir enam puluh tahun!", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 5,
+      "stage": "archive_hall",
+      "subheadline": "RISET HARRY POEZE • 2009",
+      "headline": "TERBUKTI FORENSIK!",
+      "headline_color": "white",
+      "sfx": "pop_ding",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "historian", "pos": "center", "scale": 0.85, "enter": "right"}
+      ],
+      "highlights": ["Harry Poeze", "2009", "tes forensik", "Kediri"],
+      "segments": [
+        {"text": "Barulah tahun 2009, lewat riset sejarawan Belanda Harry Poeze dan tes forensik,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "terbukti kalau jasad asli Tan Malaka ada di makam tua Desa Selopanggung, Kediri!", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 6,
+      "stage": "dual_graves",
+      "subheadline": "PANDAM GADANG • 2017",
+      "headline": "MAKAM SIMBOLIS!",
+      "headline_color": "gold",
+      "sfx": "whoosh_pop",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "left", "scale": 0.80, "enter": "left"}
+      ],
+      "highlights": ["2017", "segenggam tanah", "Sumatera Barat"],
+      "segments": [
+        {"text": "Nah, tahun 2017 keluarga akhirnya cuma membawa pulang segenggam tanah dari Kediri,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "buat dijadikan makam simbolis di kampung halamannya di Sumatera Barat!", "emotion": "excited", "pause_after": 0.12}
+      ]
+    },
+    {
+      "id": 7,
+      "stage": "dual_graves",
+      "subheadline": "16 PETI BUKU HATTA & KISAH SJAHRIR",
+      "headline": "KEPOIN PROFIL INI!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "tan_malaka", "pos": "center", "scale": 0.82, "enter": "bottom"}
+      ],
+      "highlights": ["Unik banget", "Bung Hatta", "Sjahrir", "kepoin profil ini"],
+      "segments": [
+        {"text": "Unik banget kan?! Masih banyak fakta gokil pahlawan lain—mulai dari enam belas peti buku Bung Hatta sampai kisah cinta Sjahrir,", "emotion": "excited", "pause_after": 0.08},
+        {"text": "langsung cek dan kepoin video lainnya di profil ini!", "emotion": "punch", "pause_after": 0.15}
+      ]
+    }
+  ]
+}

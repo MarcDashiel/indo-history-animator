@@ -1,0 +1,15 @@
+{
+  "processed_slugs": [
+    "tan_malaka_dua_makam",
+    "hatta_buku",
+    "sjahrir_maria",
+    "pulau_run"
+  ],
+  "uploaded_history": [
+    {"slug": "tan_malaka_dua_makam", "youtube_id": "j1-IkfNRy0I", "publish_at": "2026-12-26T12:00:00+08:00"},
+    {"slug": "hatta_buku", "youtube_id": "d80wpgJfuxU", "publish_at": "2026-12-26T15:00:00+08:00"},
+    {"slug": "sjahrir_maria", "youtube_id": "n65oVhmfFPA", "publish_at": "2026-12-26T17:00:00+08:00"},
+    {"slug": "pulau_run", "youtube_id": "69OuQcmMD2U", "publish_at": "2026-12-26T19:00:00+08:00"}
+  ],
+  "last_run_utc": "2026-12-25T10:36:42Z"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "tan_malaka_deep_documentary",
+  "title": "Misteri 2 Makam Tan Malaka: Dieksekusi 1949, Jasadnya Ditemukan 60 Tahun Kemudian",
+  "source_category": "Deep Untold Indonesian History",
+  "style": "ref2_25d_diorama",
+  "scenes": [
+    {
+      "id": 0,
+      "subheadline": "MISTERI PAHLAWAN NASIONAL",
+      "headline": "DUA MAKAM",
+      "headline_red": true,
+      "year": "1949 - 2017",
+      "camera_shot": "split_duality",
+      "mood": "mystery",
+      "prop_type": "dual_graves",
+      "figures": 2,
+      "narration": "Tahukah kamu? Pahlawan Nasional Tan Malaka punya dua makam di Indonesia: satu di Jawa Timur, satu lagi di Sumatera Barat. Tapi yang berisi jasad aslinya justru bukan di kampung halamannya."
+    },
+    {
+      "id": 1,
+      "subheadline": "BAPAK REPUBLIK INDONESIA",
+      "headline": "MERDEKA 100%",
+      "headline_red": false,
+      "year": "1945 - 1948",
+      "camera_shot": "low_angle_hero",
+      "mood": "mystery",
+      "prop_type": "medal",
+      "figures": 3,
+      "narration": "Tan Malaka dikenal sebagai pejuang garis keras yang menuntut Merdeka seratus persen. Ia menolak keras perjanjian damai Linggarjati dan Renville yang dianggap merugikan Indonesia."
+    },
+    {
+      "id": 2,
+      "subheadline": "AGRESI MILITER BELANDA II",
+      "headline": "DITANGKAP TNI",
+      "headline_red": true,
+      "year": "FEBRUARI 1949",
+      "camera_shot": "over_shoulder",
+      "mood": "danger",
+      "prop_type": "military",
+      "figures": 3,
+      "narration": "Sikap radikalnya membuat ia dianggap ancaman politik. Saat Agresi Militer Belanda Kedua berkecamuk, Tan Malaka justru ditangkap oleh pasukan militer Indonesia sendiri dari Brigade Sikatan di Jawa Timur."
+    },
+    {
+      "id": 3,
+      "subheadline": "LERENG GUNUNG WILIS, KEDIRI",
+      "headline": "EKSEKUSI MATI",
+      "headline_red": true,
+      "year": "21 FEB 1949",
+      "camera_shot": "dramatic_closeup",
+      "mood": "danger",
+      "prop_type": "tombstone",
+      "figures": 2,
+      "narration": "Pada tanggal 21 Februari 1949, di Desa Selopanggung, Kediri, Tan Malaka dieksekusi mati tanpa proses pengadilan. Jenazahnya dikubur diam-diam di hutan tanpa nama."
+    },
+    {
+      "id": 4,
+      "subheadline": "GELAR PAHLAWAN NASIONAL",
+      "headline": "60 TAHUN HILANG",
+      "headline_red": false,
+      "year": "1963",
+      "camera_shot": "orbit_reveal",
+      "mood": "mystery",
+      "prop_type": "medal",
+      "figures": 1,
+      "narration": "Ironisnya, pada tahun 1963 Presiden Sukarno resmi menetapkan Tan Malaka sebagai Pahlawan Nasional—padahal saat itu tidak ada seorang pun yang tahu di mana kuburannya berada."
+    },
+    {
+      "id": 5,
+      "subheadline": "INVESTIGASI HARRY POEZE",
+      "headline": "TES FORENSIK",
+      "headline_red": false,
+      "year": "2009",
+      "camera_shot": "high_angle_forensic",
+      "mood": "forensic",
+      "prop_type": "forensic",
+      "figures": 3,
+      "narration": "Misteri ini baru terpecahkan lewat riset puluhan tahun sejarawan Belanda, Harry Poeze. Pada 2009, makam di Selopanggung dibongkar dan ditemukan kerangka pria dengan tangan terikat di belakang."
+    },
+    {
+      "id": 6,
+      "subheadline": "PANDAM GADANG, SUMBAR",
+      "headline": "HANYA TANAH",
+      "headline_red": true,
+      "year": "2017",
+      "camera_shot": "pull_back_outro",
+      "mood": "mystery",
+      "prop_type": "dual_graves",
+      "figures": 2,
+      "narration": "Pada 2017, keluarga sempat ingin memindahkan jasadnya ke Sumatera Barat. Namun akhirnya hanya segenggam tanah makam yang dibawa pulang. Jadi, jasad asli Tan Malaka tetap beristirahat di Kediri, Jawa Timur."
+    }
+  ]
+}
