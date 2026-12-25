@@ -3,13 +3,57 @@
     "tan_malaka_dua_makam",
     "hatta_buku",
     "sjahrir_maria",
-    "pulau_run"
+    "pulau_run",
+    "kartini_bahasa_belanda",
+    "soekarno_arsitek_bandung",
+    "pesawat_seulawah_aceh",
+    "kerajaan_sriwijaya_sungai_musi"
   ],
   "uploaded_history": [
-    {"slug": "tan_malaka_dua_makam", "youtube_id": "j1-IkfNRy0I", "publish_at": "2026-12-26T12:00:00+08:00"},
-    {"slug": "hatta_buku", "youtube_id": "d80wpgJfuxU", "publish_at": "2026-12-26T15:00:00+08:00"},
-    {"slug": "sjahrir_maria", "youtube_id": "n65oVhmfFPA", "publish_at": "2026-12-26T17:00:00+08:00"},
-    {"slug": "pulau_run", "youtube_id": "69OuQcmMD2U", "publish_at": "2026-12-26T19:00:00+08:00"}
+    {
+      "slug": "tan_malaka_dua_makam",
+      "youtube_id": "j1-IkfNRy0I",
+      "publish_at": "2026-12-26T12:00:00+08:00"
+    },
+    {
+      "slug": "hatta_buku",
+      "youtube_id": "d80wpgJfuxU",
+      "publish_at": "2026-12-26T15:00:00+08:00"
+    },
+    {
+      "slug": "sjahrir_maria",
+      "youtube_id": "n65oVhmfFPA",
+      "publish_at": "2026-12-26T17:00:00+08:00"
+    },
+    {
+      "slug": "pulau_run",
+      "youtube_id": "69OuQcmMD2U",
+      "publish_at": "2026-12-26T19:00:00+08:00"
+    },
+    {
+      "slug": "kartini_bahasa_belanda",
+      "youtube_id": "5PTjdiV81dA",
+      "publish_at": "2026-12-26T09:00:00+08:00",
+      "tiktok_publish_id": "v_inbox_file~v2.7723212964375726086"
+    },
+    {
+      "slug": "soekarno_arsitek_bandung",
+      "youtube_id": "52ScDRiy-dw",
+      "publish_at": "2026-12-26T13:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "pesawat_seulawah_aceh",
+      "youtube_id": "G_yz7rxZ6mI",
+      "publish_at": "2026-12-26T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "kerajaan_sriwijaya_sungai_musi",
+      "youtube_id": "BDAG0NOwKcg",
+      "publish_at": "2026-12-26T21:00:00+08:00",
+      "tiktok_publish_id": null
+    }
   ],
-  "last_run_utc": "2026-12-25T10:36:42Z"
+  "last_run_utc": "2026-12-25T12:29:16Z"
 }
