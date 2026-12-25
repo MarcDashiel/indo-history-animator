@@ -207,8 +207,22 @@ def main():
         )
 
         vid_id = upload_youtube_scheduled(final_mp4, sb.get("title", slug), publish_at)
+        tt_pub_id = None
+        tt_creds = os.path.join(ROOT, "secrets", "tiktok_credentials_indo_history.json")
+        if os.path.exists(tt_creds) and os.path.getsize(tt_creds) > 20:
+            try:
+                import upload_youtube_tiktok as uyt
+                tt_pub_id = uyt.upload_tiktok(final_mp4, sb.get("title", slug), uyt.load_cfg())
+            except Exception as tte:
+                print(f"[cloud] TikTok upload warning ({tte})", flush=True)
+
         state["processed_slugs"].append(slug)
-        state["uploaded_history"].append({"slug": slug, "youtube_id": vid_id, "publish_at": publish_at})
+        state["uploaded_history"].append({
+            "slug": slug,
+            "youtube_id": vid_id,
+            "publish_at": publish_at,
+            "tiktok_publish_id": tt_pub_id,
+        })
         state["last_run_utc"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         if slug not in topics["done"]:
             topics["done"].append(slug)

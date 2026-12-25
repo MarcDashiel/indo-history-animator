@@ -33,14 +33,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Restore YouTube OAuth credentials from GitHub Secrets
+      - name: Restore YouTube & TikTok OAuth credentials from GitHub Secrets
         env:
           YT_CLIENT_SECRETS_JSON: ${{ secrets.YT_CLIENT_SECRETS_JSON }}
           YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
+          TIKTOK_CREDENTIALS_JSON: ${{ secrets.TIKTOK_CREDENTIALS_JSON }}
         run: |
           mkdir -p secrets
           printf '%s' "$YT_CLIENT_SECRETS_JSON" > secrets/client_secrets.json
           printf '%s' "$YT_TOKEN_JSON" > secrets/youtube_token.json
+          if [ -n "$TIKTOK_CREDENTIALS_JSON" ]; then
+            printf '%s' "$TIKTOK_CREDENTIALS_JSON" > secrets/tiktok_credentials_indo_history.json
+          fi
 
       - name: Run daily 4-Short cloud pipeline & schedule for tomorrow
         env:
