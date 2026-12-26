@@ -202,13 +202,13 @@ def upload_youtube(video_path, title, description, cfg, publish_at=None):
 
 
 def upload_tiktok(video_path, title, cfg, mode_override=None):
+    import urllib.error
     creds_path = os.path.join(ROOT_DIR, cfg["tiktok"]["credentials_file"])
     if not os.path.exists(creds_path):
         print(f"[TikTok] Skipped: create {creds_path} and run `--auth-tiktok` first.")
         return None
     with open(creds_path, "r", encoding="utf-8") as f:
         tk = json.load(f)
-    tk = refresh_tiktok_token_if_needed(tk, creds_path)
     token = tk.get("access_token", "")
     if not token or "PASTE_" in token:
         print("[TikTok] Skipped: run `--auth-tiktok` first to authorize your TikTok account.")
@@ -248,14 +248,25 @@ def upload_tiktok(video_path, title, cfg, mode_override=None):
             }
         }
 
-    req = urllib.request.Request(
-        init_url,
-        data=json.dumps(init_body).encode("utf-8"),
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        init_res = json.loads(resp.read().decode("utf-8"))
+    # Try current access_token first; only refresh on HTTP 401 so we don't needlessly rotate refresh_token mid-batch
+    init_res = None
+    for attempt in range(2):
+        req = urllib.request.Request(
+            init_url,
+            data=json.dumps(init_body).encode("utf-8"),
+            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                init_res = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 401 and attempt == 0:
+                tk = refresh_tiktok_token_if_needed(tk, creds_path)
+                token = tk.get("access_token", "")
+                continue
+            raise
     upload_url = init_res["data"]["upload_url"]
     with open(video_path, "rb") as vf:
         vid_bytes = vf.read()
