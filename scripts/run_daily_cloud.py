@@ -1,11 +1,15 @@
 """
-Headless Daily Cloud Runner for GitHub Actions (ubuntu-latest).
-- Uses official `google-genai` SDK (`GEMINI_API_KEY`, model `gemini-helium` with fallback to `gemini-3.5-flash-lite`)
-- Tracks all processed slugs in `data/state.json` so there are NEVER duplicate videos
-- Auto-researches new unique Indonesian history fun-fact topics whenever queue < 4
-- Produces 4 unique 1080x1920 @ 30fps Shorts per day
-- Schedules all 4 Shorts for tomorrow on YouTube via `privacyStatus="private"` + `publishAt`
-  at exact GMT+8 slots: 09:00, 13:00, 17:00, and 21:00 (+08:00)
+Headless Daily Cloud Runner v2 for GitHub Actions (ubuntu-latest):
+- Full Multi-Agent Pipeline with STRICT QA Checking Gate before any upload:
+  1. Topic Researcher Agent  -> Auto-researches unique untold Indonesian history topics (never repeats `data/state.json`)
+  2. Script Director Agent   -> Writes upbeat 7-8 beat fun-fact storyboard + specifies exact Wikimedia portraits & matching stages
+  3. Asset Generator Agent   -> Downloads REAL public-domain historical portraits from Indonesian Wikipedia/Wikimedia Commons
+                                and turns them into stylized 2.5D archival Polaroid cutouts (ZERO cross-episode Tan Malaka reuse!)
+  4. Voiceover & Sync Agent  -> 1-call Gemini 3.8 TTS (`Puck`) + exact `gemini-transcribe-1` word alignment (NO robotic Edge-TTS!)
+  5. Motion Graphics Agent   -> Renders 1080x1920 @ 30fps with dynamic per-episode assets & Linux DejaVu/BebasNeue fonts
+  6. QA Checking Agent       -> HARD-BLOCKS upload unless natural Gemini TTS, clean caption sync, gender/character accuracy,
+                                and Gemini Vision frame inspection ALL PASS!
+  7. Upload Agent            -> Schedules on YouTube (`09:00`, `13:00`, `17:00`, `21:00` GMT+8 tomorrow) + TikTok Inbox
 """
 
 import argparse
@@ -25,8 +29,8 @@ TOPICS_PATH = os.path.join(ROOT, "topics.json")
 YT_TOKEN_PATH = os.path.join(ROOT, "secrets", "youtube_token.json")
 SLOTS_GMT8 = ["09:00", "13:00", "17:00", "21:00"]
 
-STAGES = ["dual_graves", "gunung_wilis", "archive_hall"]
-ACTORS = ["tan_malaka", "officer", "historian", "sukarno"]
+STAGES = ["colonial_study", "maritime_nusantara", "archive_hall", "dual_graves", "gunung_wilis"]
+BUILTIN_ACTORS = ["kartini", "scholar", "historian", "officer", "sukarno", "tan_malaka"]
 CAMERAS = ["zoom_in_fast", "pan_left_closeup", "push_in_hero", "pan_right_tension", "pull_back_slow", "zoom_in_center"]
 
 
@@ -45,7 +49,10 @@ def save_json(path, data):
 
 def genai_text(prompt, models=("gemini-helium", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite")):
     from google import genai
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    api_key = os.environ.get("GEMINI_API_KEY", "")
+    if not api_key and os.path.exists(os.path.join(ROOT, "config.json")):
+        api_key = load_json(os.path.join(ROOT, "config.json"), {}).get("gemini_api_key", "")
+    client = genai.Client(api_key=api_key)
     last_err = None
     for m in models:
         try:
@@ -84,32 +91,67 @@ def auto_refill_topics(topics_data, processed_slugs, needed):
         print(f"[cloud] Auto-researched {added} brand-new unique topics.", flush=True)
 
 
-def write_storyboard_cloud(topic, out_path):
-    prompt = f"""Kamu penulis naskah TikTok/Shorts sejarah Indonesia gaya fun-fact (bukan horor, bukan kaku).
+def write_storyboard_cloud(slug, topic, out_path):
+    prompt = f"""Kamu penulis naskah TikTok/Shorts sejarah Indonesia gaya FUN FACT seru & santai (bukan horor, bukan kaku).
 Topik: {topic}
+Slug: {slug}
+
 Tulis naskah 7-8 beat (total ~55-70 detik dibaca), bahasa Indonesia santai seperti ngobrol:
 - Beat 0 = hook clickbait yang jujur (curiosity gap).
-- Beat terakhir = teaser fakta berikutnya + ajakan kepoin profil.
-- Setiap beat 2 kalimat pendek (segments), kata sehari-hari (nggak, banget, ternyata).
+- Beat terakhir = teaser fakta unik sejarah lainnya + ajakan kepoin profil.
+- Setiap beat 2 kalimat pendek (`segments`), kata sehari-hari (nggak, banget, ternyata).
+
+ATURAN KARAKTER & VISUAL (WAJIB DIPATUHI!):
+1. Isi `wiki_portraits` dengan 1-2 tokoh/artefak sejarah ASLI dari topik ini agar diambilkan foto arsip Wikimedia aslinya (contoh: `{{"actor_key": "ep_hero", "query": "Ki Hajar Dewantara", "label": "KI HAJAR DEWANTARA"}}`).
+2. Gunakan `"ep_hero"` (dan `"ep_artifact"` jika ada) sebagai `actor` utama di sebagian besar beat!
+3. JANGAN PERNAH memakai `"tan_malaka"` kecuali topik ini tentang Tan Malaka!
+4. JANGAN PERNAH memakai `"sukarno"` kecuali topik ini tentang Soekarno!
+5. Untuk tokoh perempuan (seperti R.A. Kartini / Fatmawati), WAJIB pakai `"kartini"` dan/atau `"ep_hero"`, DILARANG pakai aktor pria sebagai tokoh utama!
+6. Pilih `stage` yang paling cocok dengan cerita:
+   - `colonial_study` (ruang tulis kolonial / surat / tokoh intelektual / Kartini / Ki Hajar)
+   - `maritime_nusantara` (kapal / kerajaan maritim / Sriwijaya / Majapahit / Pulau Run / pelayaran)
+   - `archive_hall` (museum / arsip / sejarah modern / politik / diplomasi / uang ORI)
+   - `gunung_wilis` (hutan / gerilya / perang / radio rimba raya / Jenderal Soedirman)
+   - `dual_graves` (khusus kisah makam)
+
 Keluarkan HANYA JSON valid tanpa markdown:
-{{"id": "slug", "title": "...", "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
- "beats": [{{"id": 0, "stage": "dual_graves|gunung_wilis|archive_hall", "subheadline": "HURUF BESAR <=34 char",
- "headline": "HURUF BESAR <=20 char", "headline_color": "gold|white|red", "sfx": "pop_ding|whoosh_pop",
+{{"id": "{slug}", "title": "...", "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
+ "wiki_portraits": [{{"actor_key": "ep_hero", "query": "Nama Tokoh/Objek di Wikipedia Indonesia", "label": "NAMA SINGKAT"}}],
+ "beats": [{{"id": 0, "stage": "colonial_study|maritime_nusantara|archive_hall|gunung_wilis|dual_graves",
+ "subheadline": "HURUF BESAR <=34 char", "headline": "HURUF BESAR <=20 char",
+ "headline_color": "gold|white|red", "sfx": "pop_ding|whoosh_pop",
  "camera": "zoom_in_fast|pan_left_closeup|push_in_hero|pan_right_tension|pull_back_slow|zoom_in_center",
- "characters": [{{"actor": "tan_malaka|officer|historian|sukarno", "pos": "left|center|right", "scale": 0.8, "enter": "bottom|left|right|none"}}],
- "highlights": ["kata kunci"], "segments": [{{"text": "...", "emotion": "excited|punch|fast_story|serious", "pause_after": 0.1}}]}}]}}"""
+ "characters": [{{"actor": "ep_hero", "pos": "center|left|right", "scale": 0.78, "enter": "bottom|left|right|none"}}],
+ "highlights": ["kata kunci"],
+ "segments": [{{"text": "...", "emotion": "excited|punch|fast_story|serious", "pause_after": 0.1}}]}}]}}"""
     raw = genai_text(prompt)
     m = re.search(r"\{.*\}", raw, re.S)
     if not m:
         raise RuntimeError("No JSON storyboard returned")
     sb = json.loads(m.group(0))
+    sb.setdefault("wiki_portraits", [])
+    custom_keys = {w["actor_key"] for w in sb["wiki_portraits"] if w.get("actor_key")}
+    allowed_actors = set(BUILTIN_ACTORS) | custom_keys
+    slug_low = f"{slug} {topic}".lower()
+
     for i, b in enumerate(sb["beats"]):
         b["id"] = i
         if b.get("stage") not in STAGES:
             b["stage"] = "archive_hall"
         if b.get("camera") not in CAMERAS:
             b["camera"] = "zoom_in_fast"
-        b["characters"] = [c for c in b.get("characters", []) if c.get("actor") in ACTORS]
+        clean_chars = []
+        for c in b.get("characters", []):
+            act = c.get("actor")
+            # Hard guard against cross-episode Tan Malaka / Sukarno leakage
+            if act == "tan_malaka" and "tan malaka" not in slug_low and "tan_malaka" not in slug_low:
+                act = "ep_hero" if "ep_hero" in custom_keys else "scholar"
+            if act == "sukarno" and "sukarno" not in slug_low and "soekarno" not in slug_low:
+                act = "ep_hero" if "ep_hero" in custom_keys else "scholar"
+            if act in allowed_actors:
+                c["actor"] = act
+                clean_chars.append(c)
+        b["characters"] = clean_chars
         b.setdefault("sfx", "whoosh_pop")
         b.setdefault("highlights", [])
     sb.setdefault("top_header", "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA")
@@ -122,9 +164,14 @@ def upload_youtube_scheduled(video_path, title, publish_at):
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
 
-    if not os.path.exists(YT_TOKEN_PATH):
+    token_path = YT_TOKEN_PATH
+    if not os.path.exists(token_path):
+        alt = os.path.join(ROOT, "secrets", "youtube_token_indo_history.json")
+        if os.path.exists(alt):
+            token_path = alt
+    if not os.path.exists(token_path):
         raise RuntimeError(f"Missing {YT_TOKEN_PATH} — check YT_TOKEN_JSON GitHub Secret.")
-    creds = Credentials.from_authorized_user_file(YT_TOKEN_PATH, ["https://www.googleapis.com/auth/youtube.upload"])
+    creds = Credentials.from_authorized_user_file(token_path, ["https://www.googleapis.com/auth/youtube.upload"])
     yt = build("youtube", "v3", credentials=creds)
     body = {
         "snippet": {
@@ -144,6 +191,68 @@ def upload_youtube_scheduled(video_path, title, publish_at):
     vid_id = resp.get("id")
     print(f"[cloud] YouTube scheduled for {publish_at}: https://youtube.com/shorts/{vid_id}", flush=True)
     return vid_id
+
+
+def produce_one_episode(slug, topic, publish_at, out_mp4, skip_upload=False, preset_storyboard=None):
+    import asset_generator
+    import audio_engine_v7 as v7
+    import align_captions_v7
+    import qa_checker
+
+    work = os.path.join(ROOT, "output", "work", slug)
+    os.makedirs(work, exist_ok=True)
+    sb_path = os.path.join(work, "storyboard.json")
+
+    if preset_storyboard and os.path.exists(preset_storyboard):
+        sb = load_json(preset_storyboard, {})
+        save_json(sb_path, sb)
+    else:
+        sb = write_storyboard_cloud(slug, topic, sb_path)
+
+    # 1. Asset Generator Agent -> Real episode-specific historical portraits!
+    custom_actors = asset_generator.prepare_episode_assets(sb, work)
+    sb["custom_actors"] = custom_actors
+    save_json(sb_path, sb)
+
+    # 2. Voiceover Agent -> STRICT Gemini 3.8 TTS ONLY (NO silent robotic Edge-TTS downgrade!)
+    v7.prepare(sb_path, work)
+    synced_path = os.path.join(work, "synced_v7.json")
+    exact_path = os.path.join(work, "synced_v7_exact.json")
+    align_captions_v7.align_storyboard(synced_path, os.path.join(work, "audio", "vo_full.wav"), exact_path)
+
+    # Ensure custom_actors persists into exact synced JSON
+    synced_sb = load_json(exact_path, {})
+    synced_sb["custom_actors"] = custom_actors
+    save_json(exact_path, synced_sb)
+
+    # 3. Render 1080x1920 @ 30fps
+    audio_path = os.path.join(work, "audio", "master_audio.m4a")
+    os.makedirs(os.path.dirname(os.path.abspath(out_mp4)), exist_ok=True)
+    subprocess.run(
+        [sys.executable, "-u", os.path.join(AGENTS_DIR, "motion_engine_v3.py"),
+         "--synced", exact_path, "--audio", audio_path, "--out", out_mp4],
+        check=True,
+    )
+
+    # 4. MANDATORY QA CHECKING AGENT GATE (HARD-BLOCKS UPLOAD ON FAIL!)
+    qa = qa_checker.run_qa(slug, topic, exact_path, out_mp4, work)
+    if qa["verdict"] != "PASS":
+        raise RuntimeError(f"QA CHECKING AGENT BLOCKED UPLOAD for '{slug}': {qa['errors']}")
+
+    if skip_upload:
+        return None, None, qa
+
+    # 5. Upload Agent (YouTube Scheduled + TikTok Inbox)
+    vid_id = upload_youtube_scheduled(out_mp4, synced_sb.get("title", slug), publish_at)
+    tt_pub_id = None
+    tt_creds = os.path.join(ROOT, "secrets", "tiktok_credentials_indo_history.json")
+    if os.path.exists(tt_creds) and os.path.getsize(tt_creds) > 20:
+        try:
+            import upload_youtube_tiktok as uyt
+            tt_pub_id = uyt.upload_tiktok(out_mp4, synced_sb.get("title", slug), uyt.load_cfg())
+        except Exception as tte:
+            print(f"[cloud] TikTok upload warning ({tte})", flush=True)
+    return vid_id, tt_pub_id, qa
 
 
 def main():
@@ -176,45 +285,12 @@ def main():
         if args.dry_run:
             continue
 
-        work = os.path.join(ROOT, "output", "work", slug)
-        os.makedirs(work, exist_ok=True)
-        sb_path = os.path.join(work, "storyboard.json")
-        sb = write_storyboard_cloud(item["topic"], sb_path)
-
-        # Voiceover + Exact Caption Sync
-        try:
-            import audio_engine_v7 as v7
-            v7.prepare(sb_path, work)
-            synced_path = os.path.join(work, "synced_v7.json")
-            try:
-                import align_captions_v7
-                exact_path = os.path.join(work, "synced_v7_exact.json")
-                align_captions_v7.align_storyboard(synced_path, os.path.join(work, "audio", "vo_full.wav"), exact_path)
-                synced_path = exact_path
-            except Exception as ae:
-                print(f"[cloud] Exact align skipped ({ae})", flush=True)
-        except Exception as te:
-            print(f"[cloud] Gemini TTS fallback to Edge-TTS ({te})", flush=True)
-            import audio_engine_v6 as v6
-            synced_path, _ = v6.prepare_all_audio(sb_path, work, voice_override="id-ID-GadisNeural")
-
-        audio_path = os.path.join(work, "audio", "master_audio.m4a")
         final_mp4 = os.path.join(out_day, f"{idx + 1:02d}_{slug}.mp4")
-        subprocess.run(
-            [sys.executable, "-u", os.path.join(AGENTS_DIR, "motion_engine_v3.py"),
-             "--synced", synced_path, "--audio", audio_path, "--out", final_mp4],
-            check=True,
-        )
-
-        vid_id = upload_youtube_scheduled(final_mp4, sb.get("title", slug), publish_at)
-        tt_pub_id = None
-        tt_creds = os.path.join(ROOT, "secrets", "tiktok_credentials_indo_history.json")
-        if os.path.exists(tt_creds) and os.path.getsize(tt_creds) > 20:
-            try:
-                import upload_youtube_tiktok as uyt
-                tt_pub_id = uyt.upload_tiktok(final_mp4, sb.get("title", slug), uyt.load_cfg())
-            except Exception as tte:
-                print(f"[cloud] TikTok upload warning ({tte})", flush=True)
+        try:
+            vid_id, tt_pub_id, _ = produce_one_episode(slug, item["topic"], publish_at, final_mp4)
+        except Exception as ep_err:
+            print(f"[cloud] Episode '{slug}' BLOCKED/SKIPPED: {ep_err}", flush=True)
+            continue
 
         state["processed_slugs"].append(slug)
         state["uploaded_history"].append({

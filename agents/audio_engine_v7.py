@@ -38,8 +38,10 @@ STYLES = {
 
 
 def load_cfg():
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    if os.path.exists(CONFIG_PATH):
+        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return {}
 
 
 def tts_full_script_one_call(beats, api_key, voice, out_wav):
@@ -91,7 +93,8 @@ def tts_full_script_one_call(beats, api_key, voice, out_wav):
             msg = e.read().decode("utf-8", "replace")[:260]
             print(f"[v7] {model} HTTP {e.code}: {msg}", flush=True)
             last_err = RuntimeError(f"HTTP {e.code}: {msg}")
-            if e.code == 429:
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(2.5)
                 continue  # try next model
             if e.code in (400, 401, 403):
                 break

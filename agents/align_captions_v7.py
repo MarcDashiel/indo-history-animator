@@ -22,9 +22,12 @@ URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 
 
 def load_key():
-    with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-        cfg = json.load(f)
-    return cfg.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY", "")
+    if os.path.exists(CONFIG_PATH):
+        with open(CONFIG_PATH, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        if cfg.get("gemini_api_key"):
+            return cfg["gemini_api_key"]
+    return os.environ.get("GEMINI_API_KEY", "")
 
 
 def parse_offset_sec(val):

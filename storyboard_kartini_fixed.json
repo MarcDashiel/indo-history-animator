@@ -1,0 +1,118 @@
+{
+  "id": "kartini_bahasa_belanda_v2",
+  "title": "Fakta Unik R.A. Kartini: Surat Aslinya Ternyata Ditulis dalam Bahasa Belanda!",
+  "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
+  "wiki_portraits": [
+    {
+      "actor_key": "ep_kartini_real",
+      "query": "Kartini",
+      "label": "R.A. KARTINI (1879-1904)"
+    }
+  ],
+  "beats": [
+    {
+      "id": 0,
+      "stage": "colonial_study",
+      "subheadline": "99% BELUM TAHU FAKTA KARTINI INI!",
+      "headline": "SURAT BAHASA BELANDA?!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "kartini", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["R.A. Kartini", "bahasa Belanda"],
+      "segments": [
+        {"text": "Fakta unik R.A. Kartini yang jarang banget dibahas di sekolah!", "emotion": "excited", "pause_after": 0.10},
+        {"text": "Ternyata seluruh surat legendaris Kartini aslinya ditulis pakai bahasa Belanda!", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 1,
+      "stage": "colonial_study",
+      "subheadline": "BUKAN UNTUK DITERBITKAN",
+      "headline": "CURHAT PRIBADI!",
+      "headline_color": "white",
+      "sfx": "whoosh_pop",
+      "camera": "pan_left_closeup",
+      "characters": [
+        {"actor": "kartini", "pos": "left", "scale": 0.80, "enter": "left"},
+        {"actor": "ep_kartini_real", "pos": "right", "scale": 0.72, "enter": "right"}
+      ],
+      "highlights": ["surat pribadi", "Belanda", "buku"],
+      "segments": [
+        {"text": "Awalnya Kartini sama sekali nggak berniat bikin buku lho.", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "Itu murni surat curhat pribadi beliau ke sahabat-sahabat penanya di Belanda!", "emotion": "excited", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 2,
+      "stage": "colonial_study",
+      "subheadline": "MASA PINGITAN • JEPARA",
+      "headline": "OTODIDAK JENIUS!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "push_in_hero",
+      "characters": [
+        {"actor": "kartini", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["dipingit", "usia 12 tahun", "fasih"],
+      "segments": [
+        {"text": "Meski dipingit di rumah sejak usia dua belas tahun,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "Kartini super rajin baca buku Eropa sampai bahasa Belandanya fasih banget!", "emotion": "punch", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 3,
+      "stage": "archive_hall",
+      "subheadline": "TRAGEDI 17 SEPTEMBER 1904",
+      "headline": "WAFAT USIA 25",
+      "headline_color": "red",
+      "sfx": "whoosh_pop",
+      "camera": "pan_right_tension",
+      "characters": [
+        {"actor": "ep_kartini_real", "pos": "center", "scale": 0.78, "enter": "bottom"}
+      ],
+      "highlights": ["1904", "25 tahun", "belum sempat"],
+      "segments": [
+        {"text": "Sayangnya, Kartini wafat muda di usia dua puluh lima tahun pada 1904,", "emotion": "serious", "pause_after": 0.08},
+        {"text": "sebelum sempat melihat ide-idenya mengguncang dunia.", "emotion": "serious", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 4,
+      "stage": "archive_hall",
+      "subheadline": "J.H. ABENDANON • 1911",
+      "headline": "DIBUKUKAN DI BELANDA!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "zoom_in_fast",
+      "characters": [
+        {"actor": "historian", "pos": "left", "scale": 0.78, "enter": "left"},
+        {"actor": "ep_kartini_real", "pos": "right", "scale": 0.72, "enter": "right"}
+      ],
+      "highlights": ["1911", "Abendanon", "Habis Gelap Terbitlah Terang"],
+      "segments": [
+        {"text": "Tujuh tahun setelah beliau tiada, pejabat Belanda J.H. Abendanon mengumpulkan surat-surat itu,", "emotion": "fast_story", "pause_after": 0.08},
+        {"text": "lalu menerbitkannya jadi buku legendaris Habis Gelap Terbitlah Terang!", "emotion": "excited", "pause_after": 0.10}
+      ]
+    },
+    {
+      "id": 5,
+      "stage": "colonial_study",
+      "subheadline": "DANA SEKOLAH PEREMPUAN",
+      "headline": "WARISAN ABADI!",
+      "headline_color": "gold",
+      "sfx": "pop_ding",
+      "camera": "pull_back_slow",
+      "characters": [
+        {"actor": "kartini", "pos": "center", "scale": 0.84, "enter": "bottom"}
+      ],
+      "highlights": ["laris manis", "Sekolah Kartini", "kepoin profil ini"],
+      "segments": [
+        {"text": "Kerennya, hasil penjualan buku itu dipakai buat mendirikan Sekolah Kartini di seluruh Jawa!", "emotion": "excited", "pause_after": 0.08},
+        {"text": "Unik banget kan?! Masih banyak fakta sejarah keren lainnya—langsung kepoin profil ini!", "emotion": "punch", "pause_after": 0.12}
+      ]
+    }
+  ]
+}
