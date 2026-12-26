@@ -7,7 +7,10 @@
     "kartini_bahasa_belanda",
     "soekarno_arsitek_bandung",
     "pesawat_seulawah_aceh",
-    "kerajaan_sriwijaya_sungai_musi"
+    "kerajaan_sriwijaya_sungai_musi",
+    "ki_hajar_dewantara_buang_belanda",
+    "agus_salim_9_bahasa",
+    "bendera_pusaka_kain_jepang"
   ],
   "uploaded_history": [
     {
@@ -53,7 +56,25 @@
       "youtube_id": "BDAG0NOwKcg",
       "publish_at": "2026-12-26T21:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "ki_hajar_dewantara_buang_belanda",
+      "youtube_id": "2ZZdeOSLnjQ",
+      "publish_at": "2026-12-27T09:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "agus_salim_9_bahasa",
+      "youtube_id": "nzOjYvSgUhg",
+      "publish_at": "2026-12-27T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "bendera_pusaka_kain_jepang",
+      "youtube_id": "UZVve8P0TVc",
+      "publish_at": "2026-12-27T21:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-25T12:29:16Z"
+  "last_run_utc": "2026-12-26T14:58:30Z"
 }
