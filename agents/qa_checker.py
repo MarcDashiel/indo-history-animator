@@ -141,12 +141,20 @@ def run_qa(slug, topic, synced_json_path, mp4_path, work_dir):
         if tiny_count >= 3:
             errors.append(f"CAPTION_DRIFT_FAIL: Beat {b.get('id')} has {tiny_count} compressed (<0.28s) chunks (alignment glitch).")
 
-    # 3. Character & Gender Relevance Gate
+    # 3. Character & Gender Relevance Gate (Main + Side characters MUST match story!)
     used_actors = [c.get("actor") for b in beats for c in b.get("characters", []) if c.get("actor")]
-    if "tan_malaka" in used_actors and "tan malaka" not in slug_low and "tan_malaka" not in slug_low:
+    full_story_low = (slug_low + " " + " ".join(b.get("narration", "") for b in beats)).lower()
+    if "tan_malaka" in used_actors and "tan malaka" not in full_story_low and "tan_malaka" not in full_story_low:
         errors.append("CHARACTER_REUSE_FAIL: 'tan_malaka' actor illegally used in non-Tan-Malaka episode!")
-    if "sukarno" in used_actors and "sukarno" not in slug_low and "soekarno" not in slug_low and "tan_malaka" not in slug_low:
-        errors.append("CHARACTER_REUSE_FAIL: 'sukarno' actor illegally used in unrelated episode!")
+    if "kartini" in used_actors and "kartini" not in full_story_low:
+        errors.append("CHARACTER_REUSE_FAIL: 'kartini' actor illegally used in non-Kartini episode!")
+    if "sukarno" in used_actors and "sukarno" not in full_story_low and "soekarno" not in full_story_low:
+        errors.append("CHARACTER_REUSE_FAIL: 'sukarno' actor illegally used in episode that does not mention Soekarno!")
+
+    # Ensure episode uses at least 1 real episode-specific Wikimedia archival portrait (main/side)
+    custom_used = [a for a in used_actors if a in (sb.get("custom_actors") or {})]
+    if not custom_used and "tan_malaka" not in slug_low:
+        errors.append("CHARACTER_UNIQUENESS_FAIL: Episode has zero custom episode-specific Wikimedia portraits (would look copy-pasted!).")
 
     is_female_ep = any(kw in slug_low for kw in FEMALE_KEYWORDS)
     if is_female_ep:

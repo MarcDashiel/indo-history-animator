@@ -101,27 +101,36 @@ Tulis naskah 7-8 beat (total ~55-70 detik dibaca), bahasa Indonesia santai seper
 - Beat terakhir = teaser fakta unik sejarah lainnya + ajakan kepoin profil.
 - Setiap beat 2 kalimat pendek (`segments`), kata sehari-hari (nggak, banget, ternyata).
 
-ATURAN KARAKTER & VISUAL (WAJIB DIPATUHI!):
-1. Isi `wiki_portraits` dengan 1-2 tokoh/artefak sejarah ASLI dari topik ini agar diambilkan foto arsip Wikimedia aslinya (contoh: `{{"actor_key": "ep_hero", "query": "Ki Hajar Dewantara", "label": "KI HAJAR DEWANTARA"}}`).
-2. Gunakan `"ep_hero"` (dan `"ep_artifact"` jika ada) sebagai `actor` utama di sebagian besar beat!
-3. JANGAN PERNAH memakai `"tan_malaka"` kecuali topik ini tentang Tan Malaka!
-4. JANGAN PERNAH memakai `"sukarno"` kecuali topik ini tentang Soekarno!
-5. Untuk tokoh perempuan (seperti R.A. Kartini / Fatmawati), WAJIB pakai `"kartini"` dan/atau `"ep_hero"`, DILARANG pakai aktor pria sebagai tokoh utama!
-6. Pilih `stage` yang paling cocok dengan cerita:
-   - `colonial_study` (ruang tulis kolonial / surat / tokoh intelektual / Kartini / Ki Hajar)
+ATURAN KARAKTER & VISUAL (WAJIB DIPATUHI — MAIN CHAR & SIDE CHAR HARUS UNIK SESUAI CERITA!):
+1. WAJIB isi `wiki_portraits` dengan **2 sampai 3 tokoh/objek sejarah ASLI** yang spesifik untuk cerita ini — mencakup **tokoh utama (`ep_main`)** DAN **tokoh sampingan / artefak / tempat nyata (`ep_side_1`, `ep_side_2`)** agar diunduh foto arsip aslinya dari Wikipedia/Wikimedia!
+   - Contoh untuk Ki Hajar Dewantara: `ep_main` ("Ki Hajar Dewantara"), `ep_side_1` ("Tiga Serangkai" atau "Ernest Douwes Dekker"), `ep_side_2` ("Taman Siswa").
+   - Contoh untuk Pesawat Seulawah: `ep_main` ("Seulawah RI-001"), `ep_side_1` ("Soekarno"), `ep_side_2` ("Aceh" atau "Dakota DC-3").
+   - Contoh untuk Bendera Pusaka: `ep_main` ("Fatmawati"), `ep_side_1` ("Bendera Pusaka"), `ep_side_2` ("Proklamasi Kemerdekaan Indonesia").
+2. Gunakan `ep_main`, `ep_side_1`, dan `ep_side_2` di seluruh beat! JANGAN asal copy-paste karakter kartun generik yang sama antar episode!
+3. ATURAN KHUSUS AKTOR KARTUN BAWAAN (hanya boleh dipakai jika tokohnya BENAR-BENAR disebut di cerita):
+   - `"tan_malaka"` HANYA boleh jika cerita menyebut Tan Malaka.
+   - `"kartini"` HANYA boleh jika cerita menyebut R.A. Kartini.
+   - `"sukarno"` HANYA boleh jika cerita menyebut Soekarno/Sukarno.
+   - DILARANG memakai `"scholar"`, `"historian"`, atau `"officer"` sebagai pengganti tokoh nyata yang punya foto arsip di `wiki_portraits`!
+4. Pilih `stage` yang paling cocok dengan cerita:
+   - `colonial_study` (ruang tulis kolonial / surat / pendidikan / pers)
    - `maritime_nusantara` (kapal / kerajaan maritim / Sriwijaya / Majapahit / Pulau Run / pelayaran)
-   - `archive_hall` (museum / arsip / sejarah modern / politik / diplomasi / uang ORI)
-   - `gunung_wilis` (hutan / gerilya / perang / radio rimba raya / Jenderal Soedirman)
+   - `archive_hall` (museum / arsip / sejarah modern / politik / diplomasi / uang ORI / bendera)
+   - `gunung_wilis` (hutan / gerilya / perang / radio rimba raya / Jenderal Soedirman / Bung Tomo)
    - `dual_graves` (khusus kisah makam)
 
 Keluarkan HANYA JSON valid tanpa markdown:
 {{"id": "{slug}", "title": "...", "top_header": "FUN FACT SEJARAH  •  FAKTA UNIK NUSANTARA",
- "wiki_portraits": [{{"actor_key": "ep_hero", "query": "Nama Tokoh/Objek di Wikipedia Indonesia", "label": "NAMA SINGKAT"}}],
+ "wiki_portraits": [
+   {{"actor_key": "ep_main", "query": "Nama Tokoh/Objek Utama di Wikipedia Indonesia", "label": "NAMA UTAMA"}},
+   {{"actor_key": "ep_side_1", "query": "Nama Tokoh Sampingan / Artefak di Wikipedia Indonesia", "label": "NAMA SAMPINGAN"}},
+   {{"actor_key": "ep_side_2", "query": "Nama Lokasi / Objek Sejarah Terkait di Wikipedia Indonesia", "label": "OBJEK TERKAIT"}}
+ ],
  "beats": [{{"id": 0, "stage": "colonial_study|maritime_nusantara|archive_hall|gunung_wilis|dual_graves",
  "subheadline": "HURUF BESAR <=34 char", "headline": "HURUF BESAR <=20 char",
  "headline_color": "gold|white|red", "sfx": "pop_ding|whoosh_pop",
  "camera": "zoom_in_fast|pan_left_closeup|push_in_hero|pan_right_tension|pull_back_slow|zoom_in_center",
- "characters": [{{"actor": "ep_hero", "pos": "center|left|right", "scale": 0.78, "enter": "bottom|left|right|none"}}],
+ "characters": [{{"actor": "ep_main", "pos": "center|left|right", "scale": 0.78, "enter": "bottom|left|right|none"}}],
  "highlights": ["kata kunci"],
  "segments": [{{"text": "...", "emotion": "excited|punch|fast_story|serious", "pause_after": 0.1}}]}}]}}"""
     raw = genai_text(prompt)
@@ -130,9 +139,12 @@ Keluarkan HANYA JSON valid tanpa markdown:
         raise RuntimeError("No JSON storyboard returned")
     sb = json.loads(m.group(0))
     sb.setdefault("wiki_portraits", [])
-    custom_keys = {w["actor_key"] for w in sb["wiki_portraits"] if w.get("actor_key")}
-    allowed_actors = set(BUILTIN_ACTORS) | custom_keys
-    slug_low = f"{slug} {topic}".lower()
+    custom_keys = [w["actor_key"] for w in sb["wiki_portraits"] if w.get("actor_key")]
+    primary_custom = custom_keys[0] if custom_keys else None
+    allowed_actors = set(BUILTIN_ACTORS) | set(custom_keys)
+    full_story_low = (f"{slug} {topic} " + " ".join(
+        s.get("text", "") for b in sb.get("beats", []) for s in b.get("segments", [])
+    )).lower()
 
     for i, b in enumerate(sb["beats"]):
         b["id"] = i
@@ -143,12 +155,14 @@ Keluarkan HANYA JSON valid tanpa markdown:
         clean_chars = []
         for c in b.get("characters", []):
             act = c.get("actor")
-            # Hard guard against cross-episode Tan Malaka / Sukarno leakage
-            if act == "tan_malaka" and "tan malaka" not in slug_low and "tan_malaka" not in slug_low:
-                act = "ep_hero" if "ep_hero" in custom_keys else "scholar"
-            if act == "sukarno" and "sukarno" not in slug_low and "soekarno" not in slug_low:
-                act = "ep_hero" if "ep_hero" in custom_keys else "scholar"
-            if act in allowed_actors:
+            # Hard guard: named historical cartoons ONLY allowed if explicitly mentioned in story!
+            if act == "tan_malaka" and "tan malaka" not in full_story_low and "tan_malaka" not in full_story_low:
+                act = primary_custom
+            elif act == "kartini" and "kartini" not in full_story_low:
+                act = primary_custom
+            elif act == "sukarno" and "sukarno" not in full_story_low and "soekarno" not in full_story_low:
+                act = primary_custom
+            if act and act in allowed_actors:
                 c["actor"] = act
                 clean_chars.append(c)
         b["characters"] = clean_chars
