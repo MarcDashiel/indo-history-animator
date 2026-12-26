@@ -2,8 +2,8 @@ name: Daily Indo History Shorts (Cloud Automation)
 
 on:
   schedule:
-    # 17:00 GMT+8 every day = 09:00 UTC
-    - cron: "0 9 * * *"
+    # 17:17 GMT+8 every day = 09:17 UTC (off-peak minute so GitHub Actions never drops the cron!)
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:
