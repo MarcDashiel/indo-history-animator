@@ -67,10 +67,16 @@ def genai_text(prompt, models=("gemini-helium", "gemini-3.5-flash-lite", "gemini
 
 
 def auto_refill_topics(topics_data, processed_slugs, needed):
+    import marketing_agent
     existing = set(processed_slugs) | {q["slug"] for q in topics_data.get("queue", [])}
+    mojok_titles = marketing_agent.fetch_mojok_jasmerah_titles()
+    mojok_hint = ""
+    if mojok_titles:
+        mojok_hint = f"\nInspirasi terbaru dari Mojok.co (JASMERAH): {mojok_titles[:6]}\n"
     prompt = (
         f"Berikan {needed + 4} ide topik FUN FACT sejarah Indonesia yang UNIK, JARANG DIKETAHUI, "
         f"dan bukan materi buku teks standar (hindari Proklamasi 1945 / Rengasdengklok umum). "
+        f"{mojok_hint}"
         f"JANGAN PERNAH mengulang slug berikut: {sorted(existing)}\n"
         f'Keluarkan HANYA JSON array valid tanpa markdown: [{{"slug": "snake_case_unik", "topic": "kalimat topik spesifik"}}]'
     )
@@ -173,7 +179,7 @@ Keluarkan HANYA JSON valid tanpa markdown:
     return sb
 
 
-def upload_youtube_scheduled(video_path, title, publish_at):
+def upload_youtube_scheduled(video_path, title, publish_at, description=None, tags=None):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -190,8 +196,8 @@ def upload_youtube_scheduled(video_path, title, publish_at):
     body = {
         "snippet": {
             "title": title[:100],
-            "description": "Fakta unik sejarah Indonesia yang jarang diajarin di sekolah! #sejarahindonesia #funfactsejarah #faktaunik #shorts",
-            "tags": ["sejarahindonesia", "funfactsejarah", "sejarahunik", "faktaunik", "shorts"],
+            "description": description or "Fakta unik sejarah Indonesia yang jarang diajarin di sekolah! #sejarahindonesia #funfactsejarah #faktaunik #shorts",
+            "tags": tags or ["sejarahindonesia", "funfactsejarah", "sejarahunik", "faktaunik", "shorts"],
             "categoryId": "27",
         },
         "status": {
@@ -256,14 +262,25 @@ def produce_one_episode(slug, topic, publish_at, out_mp4, skip_upload=False, pre
     if skip_upload:
         return None, None, qa
 
-    # 5. Upload Agent (YouTube Scheduled + TikTok Inbox)
-    vid_id = upload_youtube_scheduled(out_mp4, synced_sb.get("title", slug), publish_at)
+    # 5. Marketing & SEO Packaging Agent (agency-agents viral title, comment-bait, content-specific hashtags!)
+    import marketing_agent
+    pkg = marketing_agent.generate_viral_packaging(topic, synced_sb, genai_text)
+    print(f"[MarketingAgent] Title: {pkg['youtube_title']} | Tags: {pkg['youtube_tags'][:6]}", flush=True)
+
+    # 6. Upload Agent (YouTube Scheduled + TikTok Inbox)
+    vid_id = upload_youtube_scheduled(
+        out_mp4,
+        pkg["youtube_title"],
+        publish_at,
+        description=pkg["youtube_description"],
+        tags=pkg["youtube_tags"],
+    )
     tt_pub_id = None
     tt_creds = os.path.join(ROOT, "secrets", "tiktok_credentials_indo_history.json")
     if os.path.exists(tt_creds) and os.path.getsize(tt_creds) > 20:
         try:
             import upload_youtube_tiktok as uyt
-            tt_pub_id = uyt.upload_tiktok(out_mp4, synced_sb.get("title", slug), uyt.load_cfg())
+            tt_pub_id = uyt.upload_tiktok(out_mp4, pkg["tiktok_caption"], uyt.load_cfg())
         except Exception as tte:
             print(f"[cloud] TikTok upload warning ({tte})", flush=True)
     return vid_id, tt_pub_id, qa
