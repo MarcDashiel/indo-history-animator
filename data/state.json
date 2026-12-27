@@ -10,7 +10,9 @@
     "kerajaan_sriwijaya_sungai_musi",
     "ki_hajar_dewantara_buang_belanda",
     "agus_salim_9_bahasa",
-    "bendera_pusaka_kain_jepang"
+    "bendera_pusaka_kain_jepang",
+    "jenderal_soedirman_guru_muhammadiyah",
+    "kapal_jong_majapahit"
   ],
   "uploaded_history": [
     {
@@ -74,7 +76,19 @@
       "youtube_id": "UZVve8P0TVc",
       "publish_at": "2026-12-27T21:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "jenderal_soedirman_guru_muhammadiyah",
+      "youtube_id": "XdQnbPQb1w8",
+      "publish_at": "2026-12-29T13:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "kapal_jong_majapahit",
+      "youtube_id": "2gok_LV2qfg",
+      "publish_at": "2026-12-29T17:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-26T14:58:30Z"
+  "last_run_utc": "2026-12-27T16:48:33Z"
 }
