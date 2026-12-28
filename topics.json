@@ -64,6 +64,26 @@
     {
       "slug": "radio_rimba_raya_aceh",
       "topic": "Saat Yogyakarta jatuh tahun 1948, Radio Rimba Raya di hutan Aceh menyiarkan ke seluruh dunia bahwa Republik Indonesia masih ada"
+    },
+    {
+      "slug": "achmad_nawir_piala_dunia",
+      "topic": "Achmad Nawir, dokter asal Jawa yang menjadi kapten tim Hindia Belanda sebagai tim Asia pertama di Piala Dunia 1938 sambil bertanding memakai kacamata."
+    },
+    {
+      "slug": "stasiun_radio_malabar_bandung",
+      "topic": "Stasiun Radio Malabar di Bandung (1923) pernah menjadi pemancar terkuat di dunia dengan bentangan antena sepanjang 2 kilometer di antara bukit pegunungan untuk menghubungi Belanda secara langsung."
+    },
+    {
+      "slug": "letusan_tambora_sepeda_frankenstein",
+      "topic": "Letusan Gunung Tambora tahun 1815 memicu fenomena Tahun Tanpa Musim Panas di Eropa yang turut melatarbelakangi lahirnya novel Frankenstein dan penemuan cikal bakal sepeda."
+    },
+    {
+      "slug": "uang_kain_kampua_buton",
+      "topic": "Kesultanan Buton di Sulawesi Tenggara pernah menggunakan selembar kain tenun bernama Kampua sebagai mata uang resmi yang ukurannya selalu mengikuti standar jari dan telapak tangan penguasa untuk mencegah pemalsuan."
+    },
+    {
+      "slug": "raden_saleh_pendiri_kebun_binatang",
+      "topic": "Pelukis legendaris Raden Saleh menyumbangkan lahan seluas sekitar 10 hektare di pekarangan rumahnya di Cikini pada 1864 untuk mendirikan kebun binatang pertama di Indonesia yang kelak dipindahkan menjadi Kebun Binatang Ragunan."
     }
   ],
   "done": [
@@ -79,6 +99,10 @@
     "agus_salim_9_bahasa",
     "bendera_pusaka_kain_jepang",
     "jenderal_soedirman_guru_muhammadiyah",
-    "kapal_jong_majapahit"
+    "kapal_jong_majapahit",
+    "bung_tomo_radio_pemberontakan",
+    "mata_uang_ori_1946",
+    "radio_rimba_raya_aceh",
+    "achmad_nawir_piala_dunia"
   ]
 }

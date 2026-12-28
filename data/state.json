@@ -12,7 +12,11 @@
     "agus_salim_9_bahasa",
     "bendera_pusaka_kain_jepang",
     "jenderal_soedirman_guru_muhammadiyah",
-    "kapal_jong_majapahit"
+    "kapal_jong_majapahit",
+    "bung_tomo_radio_pemberontakan",
+    "mata_uang_ori_1946",
+    "radio_rimba_raya_aceh",
+    "achmad_nawir_piala_dunia"
   ],
   "uploaded_history": [
     {
@@ -88,7 +92,31 @@
       "youtube_id": "2gok_LV2qfg",
       "publish_at": "2026-12-29T17:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "bung_tomo_radio_pemberontakan",
+      "youtube_id": "Wd_RtVscUOU",
+      "publish_at": "2026-12-30T09:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "mata_uang_ori_1946",
+      "youtube_id": "D4HU-LBk_Fo",
+      "publish_at": "2026-12-30T13:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "radio_rimba_raya_aceh",
+      "youtube_id": "87W3OejBFVo",
+      "publish_at": "2026-12-30T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "achmad_nawir_piala_dunia",
+      "youtube_id": "tu4BOuMDYvU",
+      "publish_at": "2026-12-30T21:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-27T16:48:33Z"
+  "last_run_utc": "2026-12-28T20:34:09Z"
 }
