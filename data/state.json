@@ -18,7 +18,10 @@
     "radio_rimba_raya_aceh",
     "achmad_nawir_piala_dunia",
     "stasiun_radio_malabar_bandung",
-    "letusan_tambora_sepeda_frankenstein"
+    "letusan_tambora_sepeda_frankenstein",
+    "uang_kain_kampua_buton",
+    "ar_baswedan_surat_kaus_kaki",
+    "timnas_indonesia_uni_soviet_1956"
   ],
   "uploaded_history": [
     {
@@ -130,7 +133,25 @@
       "youtube_id": "M9AVUmxrRh8",
       "publish_at": "2026-12-31T13:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "uang_kain_kampua_buton",
+      "youtube_id": "8O-I20zbqzA",
+      "publish_at": "2027-01-01T09:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "ar_baswedan_surat_kaus_kaki",
+      "youtube_id": "v6swUwJoma8",
+      "publish_at": "2027-01-01T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "timnas_indonesia_uni_soviet_1956",
+      "youtube_id": "tBL8KPtqafQ",
+      "publish_at": "2027-01-01T21:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-29T17:45:03Z"
+  "last_run_utc": "2026-12-30T19:34:03Z"
 }
