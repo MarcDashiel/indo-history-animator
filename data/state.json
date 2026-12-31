@@ -21,7 +21,9 @@
     "letusan_tambora_sepeda_frankenstein",
     "uang_kain_kampua_buton",
     "ar_baswedan_surat_kaus_kaki",
-    "timnas_indonesia_uni_soviet_1956"
+    "timnas_indonesia_uni_soviet_1956",
+    "tjipto_mangunkusumo_bintang_jasa",
+    "pembajakan_kapal_zeven_provincien"
   ],
   "uploaded_history": [
     {
@@ -151,7 +153,19 @@
       "youtube_id": "tBL8KPtqafQ",
       "publish_at": "2027-01-01T21:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "tjipto_mangunkusumo_bintang_jasa",
+      "youtube_id": "r4su0OjK7aw",
+      "publish_at": "2027-01-02T13:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "pembajakan_kapal_zeven_provincien",
+      "youtube_id": "2CxtWiW3eO0",
+      "publish_at": "2027-01-02T17:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-30T19:34:03Z"
+  "last_run_utc": "2026-12-31T17:38:38Z"
 }
