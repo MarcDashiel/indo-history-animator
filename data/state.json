@@ -23,7 +23,10 @@
     "ar_baswedan_surat_kaus_kaki",
     "timnas_indonesia_uni_soviet_1956",
     "tjipto_mangunkusumo_bintang_jasa",
-    "pembajakan_kapal_zeven_provincien"
+    "pembajakan_kapal_zeven_provincien",
+    "raden_saleh_pendiri_kebun_binatang",
+    "ayam_batavia_nobel_1929",
+    "pelaut_makassar_marege_australia"
   ],
   "uploaded_history": [
     {
@@ -165,7 +168,25 @@
       "youtube_id": "2CxtWiW3eO0",
       "publish_at": "2027-01-02T17:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "raden_saleh_pendiri_kebun_binatang",
+      "youtube_id": "_5VLFydMxSA",
+      "publish_at": "2027-01-03T09:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "ayam_batavia_nobel_1929",
+      "youtube_id": "rp5DSqxLs6c",
+      "publish_at": "2027-01-03T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "pelaut_makassar_marege_australia",
+      "youtube_id": "R4mcgYGqrL0",
+      "publish_at": "2027-01-03T21:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2026-12-31T17:38:38Z"
+  "last_run_utc": "2027-01-01T18:04:40Z"
 }

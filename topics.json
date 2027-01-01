@@ -108,6 +108,26 @@
     {
       "slug": "ayam_batavia_nobel_1929",
       "topic": "Riset penyakit beri-beri menggunakan ayam pemakan nasi putih sisa rumah sakit militer di Batavia oleh Christiaan Eijkman yang berujung penemuan cikal bakal vitamin B1 dan Hadiah Nobel 1929"
+    },
+    {
+      "slug": "pelaut_makassar_marege_australia",
+      "topic": "Pelaut Makassar yang berlayar dan berdagang teripang di Australia Utara (Marege) jauh sebelum bangsa Eropa datang, meninggalkan jejak bahasa, pohon asam, hingga lukisan perahu pinisi di kalangan suku Aborigin Yolngu"
+    },
+    {
+      "slug": "sultan_nuku_tak_terkalahkan",
+      "topic": "Sultan Nuku dari Tidore yang lebih dari 20 tahun melawan VOC dan Belanda tanpa pernah menyerah, berhasil merebut kembali takhtanya, mengusir Belanda dari Ternate pada 1801, dan wafat dalam keadaan tak terkalahkan"
+    },
+    {
+      "slug": "gamelan_paris_1889_debussy",
+      "topic": "Penampilan gamelan Jawa dan Sunda di Pameran Dunia Paris 1889 bersamaan dengan peresmian Menara Eiffel yang membius komposer Claude Debussy hingga mengubah arah perkembangan musik klasik Barat"
+    },
+    {
+      "slug": "hindia_belanda_hajar_jepang_1934",
+      "topic": "Kemenangan telak 7-1 tim sepak bola Hindia Belanda atas Jepang dalam ajang Far Eastern Championship Games 1934 di Manila"
+    },
+    {
+      "slug": "kapal_outlaw_john_lie",
+      "topic": "Aksi Kapal Hantu The Outlaw pimpinan John Lie menembus blokade laut Belanda di Selat Malaka selama 1947-1949 untuk menyelundupkan rempah ke Singapura sekaligus membawa pulang senjata dan obat-obatan bagi Republik"
     }
   ],
   "done": [
@@ -134,6 +154,9 @@
     "ar_baswedan_surat_kaus_kaki",
     "timnas_indonesia_uni_soviet_1956",
     "tjipto_mangunkusumo_bintang_jasa",
-    "pembajakan_kapal_zeven_provincien"
+    "pembajakan_kapal_zeven_provincien",
+    "raden_saleh_pendiri_kebun_binatang",
+    "ayam_batavia_nobel_1929",
+    "pelaut_makassar_marege_australia"
   ]
 }
