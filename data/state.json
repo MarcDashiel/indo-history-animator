@@ -26,7 +26,9 @@
     "pembajakan_kapal_zeven_provincien",
     "raden_saleh_pendiri_kebun_binatang",
     "ayam_batavia_nobel_1929",
-    "pelaut_makassar_marege_australia"
+    "pelaut_makassar_marege_australia",
+    "gamelan_paris_1889_debussy",
+    "hindia_belanda_hajar_jepang_1934"
   ],
   "uploaded_history": [
     {
@@ -186,7 +188,19 @@
       "youtube_id": "R4mcgYGqrL0",
       "publish_at": "2027-01-03T21:00:00+08:00",
       "tiktok_publish_id": null
+    },
+    {
+      "slug": "gamelan_paris_1889_debussy",
+      "youtube_id": "XpuS4tj7uuQ",
+      "publish_at": "2027-01-04T17:00:00+08:00",
+      "tiktok_publish_id": null
+    },
+    {
+      "slug": "hindia_belanda_hajar_jepang_1934",
+      "youtube_id": "Nz64N6XUVkc",
+      "publish_at": "2027-01-04T21:00:00+08:00",
+      "tiktok_publish_id": null
     }
   ],
-  "last_run_utc": "2027-01-01T18:04:40Z"
+  "last_run_utc": "2027-01-02T16:54:55Z"
 }
